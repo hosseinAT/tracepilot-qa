@@ -1,0 +1,17 @@
+fastapi>=0.116,<0.139
+uvicorn>=0.35,<0.50
+openai>=2.10,<3
+azure-identity>=1.23,<2
+psycopg[binary,pool]>=3.2,<4
+pgvector>=0.4,<1
+onnxruntime==1.22.1
+tokenizers>=0.21,<0.24
+numpy>=2,<2.4
+mcp>=1.19,<2
+langchain-core>=1.1,<2
+autogen-agentchat==0.7.5
+opentelemetry-sdk>=1.35,<1.42
+opentelemetry-exporter-otlp-proto-http>=1.35,<1.42
+PyJWT[crypto]>=2.10,<3
+defusedxml==0.7.1
+httpx==0.28.1

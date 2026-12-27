@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TracePilot QA · Fehleranalyse</title>
+  <style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #172e40;
+  --muted: #50687a;
+  --sub: #e1e8ed;
+  --mint: #00695d;
+  --teal: #08796c;
+  --nav: #102d40;
+  --paper: #fff;
+  --bg: #f2f6f8;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.53 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+.wrap {
+  width: min(1170px, 93%);
+  margin: auto;
+}
+header {
+  background: var(--nav);
+  color: white;
+}
+.bar,
+.brand,
+nav,
+.top,
+.search,
+.kicker,
+.byline,
+footer,
+#cases,
+.metric,
+.rank,
+.stat {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  gap: 54px;
+  min-height: 70px;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 720;
+  letter-spacing: -0.7px;
+  gap: 6px;
+}
+.brand span,
+.selected {
+  color: #8ce4ce;
+}
+.brand svg {
+  margin-right: 5px;
+}
+nav {
+  gap: 26px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+nav button {
+  line-height: 66px;
+  color: #d6e0e6;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+}
+nav .selected {
+  border-color: #82e2c6;
+}
+#mode {
+  margin-left: auto;
+  font-size: 13px;
+  color: #d6e5ec;
+}
+#mode:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #88e7cc;
+  border-radius: 50%;
+  margin-right: 9px;
+}
+.top,
+footer,
+.byline,
+.stat {
+  justify-content: space-between;
+}
+.top {
+  margin: 30px 0 18px;
+  gap: 12px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+}
+h2 {
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -0.52px;
+  margin: 6px 0 14px;
+}
+.lead h2 {
+  font-size: 26px;
+  margin: 18px 0;
+}
+h3 {
+  font-size: 15px;
+  margin-top: 22px;
+}
+p {
+  color: var(--muted);
+}
+.over,
+label,
+.kicker {
+  font-size: 11px;
+  font-weight: 740;
+  letter-spacing: 1.55px;
+  color: var(--mint);
+  margin-bottom: 6px;
+}
+.outline,
+select,
+#cases button {
+  border: 1px solid #cad7df;
+  background: white;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 610;
+  font-size: 13px;
+}
+.outline:hover,
+#cases button:hover,
+.rank:hover,
+.snippet:hover {
+  background: #edf7f6;
+  color: var(--mint);
+}
+label {
+  position: absolute;
+  clip-path: inset(100%);
+}
+.search {
+  padding: 7px 8px 7px 18px;
+  border: 1px solid #b7c8d3;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 3px 8px #18364608;
+  gap: 14px;
+  color: var(--muted);
+}
+.search:focus-within {
+  box-shadow: 0 0 0 2px #4ccab0;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  outline: none;
+  border: none;
+  color: var(--ink);
+  font-size: 17px;
+}
+.primary {
+  border-radius: 8px;
+  background: var(--mint);
+  color: white;
+  font-weight: 640;
+  padding: 11px 22px;
+}
+.primary:hover {
+  background: #064a45;
+}
+#cases {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+#cases button {
+  padding: 5px 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  border-radius: 22px;
+}
+#cases .picked,
+#cases .picked:hover {
+  color: #fff;
+  background: var(--nav);
+  border-color: var(--nav);
+}
+#status {
+  font-size: 13px;
+  margin: 10px 0 16px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--sub);
+  border-radius: 14px;
+  padding: 24px 26px;
+  box-shadow: 0 3px 9px #132f4305;
+  min-width: 0;
+}
+.kicker {
+  gap: 12px;
+  flex-wrap: wrap;
+  letter-spacing: 0.5px;
+}
+#state {
+  background: #e2f5ef;
+  color: #006456;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+#state.warn {
+  color: #884305;
+  background: #fff0d9;
+}
+#code,
+#run,
+code,
+.rank small,
+.stat b,
+.metric b {
+  font:
+    600 13px ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+#run,
+.stat b {
+  color: var(--muted);
+}
+.snippet {
+  text-align: left;
+  display: grid;
+  grid-template-columns: 32px 1fr 16px;
+  align-items: start;
+  gap: 13px;
+  width: 100%;
+  margin: 8px 0;
+  border: 1px solid var(--sub);
+  border-radius: 10px;
+  padding: 15px 14px;
+  color: var(--ink);
+}
+.snippet b {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 3px;
+}
+.snippet em {
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.55;
+}
+.snippet span:first-child {
+  width: 31px;
+  height: 31px;
+  background: #e8eef4;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font: bold 12px monospace;
+}
+.snippet.active {
+  border-color: #48aa9a;
+  background: #f2fcf8;
+}
+.snippet.active span:first-child {
+  color: white;
+  background: var(--teal);
+}
+.snippet span:last-child {
+  font-size: 20px;
+}
+.byline,
+footer,
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  gap: 10px;
+  margin-top: 15px;
+}
+#sourceTitle {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+#loc {
+  color: var(--mint);
+  font-size: 12px;
+}
+blockquote {
+  margin: 10px 0 0;
+  padding: 17px;
+  background: #132f43;
+  color: #d6f5f0;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    13px/1.6 ui-monospace,
+    Consolas,
+    monospace;
+}
+.rank {
+  width: 100%;
+  border-bottom: 1px solid #e8edef;
+  gap: 10px;
+  padding: 8px 5px;
+  text-align: left;
+  font-size: 13px;
+}
+.rank small {
+  color: var(--muted);
+  margin-left: auto;
+  font-size: 12px;
+}
+.rank.active {
+  background: #e4f6f0;
+  color: var(--mint);
+  font-weight: 640;
+}
+details.card {
+  margin-top: 16px;
+  padding: 14px 22px;
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+footer {
+  padding: 12px 0 26px;
+}
+.space {
+  margin: 18px 0;
+}
+.stat {
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--sub);
+  font-size: 14px;
+}
+.stat b {
+  flex-shrink: 0;
+}
+.metric {
+  gap: 12px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.metric label {
+  position: static;
+  clip-path: none;
+  letter-spacing: 0;
+  width: 118px;
+  color: var(--ink);
+  font-size: 14px;
+  margin: 0;
+}
+progress {
+  flex: 1;
+  min-width: 0;
+  height: 12px;
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--mint);
+}
+progress::-webkit-progress-bar {
+  background: var(--bg);
+  border-radius: 8px;
+}
+progress::-webkit-progress-value {
+  background: var(--teal);
+  border-radius: 8px;
+}
+progress::-moz-progress-bar {
+  background: var(--teal);
+  border-radius: 8px;
+}
+@media (max-width: 850px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .bar {
+    gap: 22px;
+  }
+  .card {
+    padding: 19px;
+  }
+  #mode {
+    font-size: 12px;
+  }
+  .lead h2 {
+    font-size: 23px;
+  }
+  .top {
+    margin: 20px 0 14px;
+  }
+}
+@media (max-width: 640px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 0;
+    justify-content: space-between;
+    padding-top: 12px;
+  }
+  nav {
+    width: 100%;
+    order: 3;
+  }
+  nav button {
+    line-height: 44px;
+    font-size: 14px;
+  }
+  #mode {
+    font-size: 11px;
+  }
+  .over {
+    letter-spacing: 0.5px;
+    font-size: 10px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .top {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .search {
+    padding: 10px;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .search input {
+    font-size: 15px;
+  }
+  .primary {
+    width: 100%;
+    padding: 8px;
+  }
+  .snippet {
+    grid-template-columns: 26px 1fr;
+    gap: 11px;
+    padding: 12px;
+  }
+  .snippet span:last-child {
+    display: none;
+  }
+  .snippet span:first-child {
+    width: 25px;
+    height: 25px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .metric label {
+    width: 92px;
+    font-size: 12px;
+  }
+  .outline,
+  select {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .stat,
+  .byline,
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  #cases button {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  #cases {
+    gap: 4px;
+  }
+  .lead h2 {
+    margin: 10px 0 14px;
+  }
+  #sourceTitle {
+    font-size: 17px;
+  }
+}
+</style>
+  <script>window.SNAPSHOT={"development": {"metrics": {"fts": {"recall_at_5": 0.6667, "mrr": 0.8812}, "vector": {"recall_at_5": 0.5556, "mrr": 0.7623}, "rrf": {"recall_at_5": 0.7716, "mrr": 0.8542}, "rerank": {"recall_at_5": 0.9506, "mrr": 0.9815}}, "retrieval": {"count": 54, "median_ms": 12.09, "p95_ms": 14.54}, "positive": 54, "correct": 51, "abstain_positive": 3, "out_of_scope": 0, "false_match": 0, "misses": [{"question": "Was tun, wenn das Prüfmuster verschwommen wirkt?", "expected": "CAM-115", "predicted": null, "reason": "ambiguous", "top5": ["guide:CI-811", "log:CAM-115", "log:CI-811", "guide:CAM-115", "log:CI-836"]}, {"question": "How do we investigate a duplicate image after a single trigger?", "expected": "CAM-139", "predicted": null, "reason": "ambiguous", "top5": ["guide:CAM-104", "test:CAM-139", "guide:CAM-139", "test:CAM-104", "log:CAM-104"]}, {"question": "Where can I check the missing acknowledgement from the controller?", "expected": "PLC-307", "predicted": null, "reason": "ambiguous", "top5": ["log:PLC-307", "guide:PLC-307", "guide:PLC-312", "test:PLC-312", "log:PLC-312"]}]}, "challenge": {"metrics": {"fts": {"recall_at_5": 0.4259, "mrr": 0.6528}, "vector": {"recall_at_5": 0.6296, "mrr": 0.7427}, "rrf": {"recall_at_5": 0.6481, "mrr": 0.784}, "rerank": {"recall_at_5": 0.7963, "mrr": 0.8093}}, "retrieval": {"count": 24, "median_ms": 11.14, "p95_ms": 16.85}, "positive": 18, "correct": 11, "abstain_positive": 5, "out_of_scope": 6, "false_match": 0, "misses": [{"question": "Der Eingangspuls ist da, aber die Aufnahme kommt nie an. Was prüft man?", "expected": "CAM-104", "predicted": "CAM-139", "reason": "matched", "top5": ["guide:CAM-139", "test:CAM-139", "log:CAM-139", "log:CAM-115", "log:PLC-307"]}, {"question": "Ein Bereich glänzt so stark, dass dort alles ausbrennt.", "expected": "CAM-128", "predicted": null, "reason": "no_evidence", "top5": ["guide:ML-703", "test:CAM-128", "test:ML-703", "guide:CAM-128", "log:ML-703"]}, {"question": "Why are the outer dots of the target shifted when projected back?", "expected": "CAL-201", "predicted": null, "reason": "ambiguous", "top5": ["guide:CAL-201", "guide:CAM-115", "guide:CAM-128", "log:CAM-128", "log:CAL-201"]}, {"question": "Das Ergebnis geht raus, aber das Antwortbit bleibt aus.", "expected": "PLC-307", "predicted": null, "reason": "no_evidence", "top5": ["log:OCR-610", "log:PLC-307", "guide:PLC-307", "log:OCR-627", "guide:PLC-312"]}, {"question": "Was verraten die Lücken in der UDP-Sequenz über das Kamerabild?", "expected": "NET-421", "predicted": "CAM-104", "reason": "matched", "top5": ["guide:CAM-104", "test:CAM-104", "log:NET-421", "log:CAM-104", "guide:NET-421"]}, {"question": "Erst beim dritten Durchlauf grün. Welche Rolle spielt der Seed?", "expected": "CI-811", "predicted": null, "reason": "no_evidence", "top5": ["log:CI-811", "test:CI-811", "guide:CI-811", "test:OCR-627", "guide:OCR-627"]}, {"question": "Ohne Vergleichsdatei bricht die Pipeline ab. Was steht im Paketmanifest?", "expected": "CI-836", "predicted": null, "reason": "no_evidence", "top5": ["log:ML-703", "log:PLC-312", "guide:PLC-312", "log:DB-518", "guide:NET-421"]}]}, "load": {"concurrent_coroutines": 12, "duration_s": 13.19, "mode": "extractive-in-process", "correct": 454, "abstained": 26, "latency": {"count": 480, "median_ms": 305.37, "p95_ms": 525.39}}, "llm": {"model": "Qwen3-0.6B-Q8_0", "first_choice_correct": 3, "latency": {"count": 6, "median_ms": 3399.84, "p95_ms": 5687.02}, "results": [{"question": "Was soll ich bei CAM-104 prüfen?", "case_matches": true, "preferred": "guide", "chosen": "test", "duration_ms": 5687.02, "prompt_tokens": 698, "completion_tokens": 36}, {"question": "Welche Prüfung schlägt bei PLC-307 fehl?", "case_matches": true, "preferred": "test", "chosen": "test", "duration_ms": 3394.9, "prompt_tokens": 706, "completion_tokens": 32}, {"question": "Was meldet das Log bei NET-421?", "case_matches": true, "preferred": "log", "chosen": "log", "duration_ms": 3382.17, "prompt_tokens": 691, "completion_tokens": 36}, {"question": "Which diameter does CAL-216 expect?", "case_matches": true, "preferred": "test", "chosen": "test", "duration_ms": 3132.83, "prompt_tokens": 690, "completion_tokens": 36}, {"question": "Wie gehe ich bei OCR-627 zur Prüfung vor?", "case_matches": true, "preferred": "guide", "chosen": "test", "duration_ms": 3404.77, "prompt_tokens": 686, "completion_tokens": 33}, {"question": "Was ist bei CI-836 passiert?", "case_matches": true, "preferred": "log", "chosen": "test", "duration_ms": 3777.14, "prompt_tokens": 674, "completion_tokens": 36}]}, "questions": [["Kameratrigger", "Warum fehlt nach dem Trigger das Kamerabild?"], ["Steuerung", "Wie lange wartet die Station auf die SPS-Quittung?"], ["Texterkennung", "Woher kommt der Buchstabe in der Seriennummer?"], ["Datenbank", "Warum erhält das Archiv keine Datenbankverbindung?"], ["Modellprüfung", "Warum werden fehlerfreie Teile aussortiert?"], ["Zeitabgleich", "Warum stimmen die Zeitstempel der Kamera und des Servers nicht überein?"], ["Rückfrage", "Welche Prüfung betrifft CAM-104 und PLC-307?"], ["Ohne Beleg", "Wie hoch sind die Stromkosten im Januar?"]], "answers": [{"state": "grounded", "case": "CAM-104", "headline": "Bild fehlt nach Lichtschranke", "citations": [{"key": "log:CAM-104", "case": "CAM-104", "kind": "log", "title": "Kameratrigger", "text": "07:10:12 · ERROR · Trigger empfangen, kein Frame im Wartefenster von 80 ms. Bildpuffer blieb leer.", "locator": "station.jsonl#L1", "access": "qa", "run": "RUN-740"}, {"key": "test:CAM-104", "case": "CAM-104", "kind": "test", "title": "frame_after_trigger", "text": "0 Frames innerhalb von 80 ms, genau ein Kamerabild erwartet.", "locator": "acceptance.xml#test-1", "access": "qa", "run": "RUN-740"}, {"key": "guide:CAM-104", "case": "CAM-104", "kind": "guide", "title": "Bild fehlt nach Lichtschranke", "text": "Triggerflanke und Zeitstempel im Kameraprotokoll vergleichen. Mit gespeicherter Testsequenz die Bildankunft prüfen.", "locator": "runbooks.md#CAM-104", "access": "qa", "run": null}], "hits": [{"source": {"key": "guide:CAM-104", "case": "CAM-104", "kind": "guide", "title": "Bild fehlt nach Lichtschranke", "text": "Triggerflanke und Zeitstempel im Kameraprotokoll vergleichen. Mit gespeicherter Testsequenz die Bildankunft prüfen.", "locator": "runbooks.md#CAM-104", "access": "qa", "run": null}, "cosine": 0.78655, "vector_rank": 1, "keyword_rank": 1, "rrf": 0.08, "score": 0.997019}, {"source": {"key": "log:CAM-104", "case": "CAM-104", "kind": "log", "title": "Kameratrigger", "text": "07:10:12 · ERROR · Trigger empfangen, kein Frame im Wartefenster von 80 ms. Bildpuffer blieb leer.", "locator": "station.jsonl#L1", "access": "qa", "run": "RUN-740"}, "cosine": 0.72378, "vector_rank": 2, "keyword_rank": 5, "rrf": 0.0729443, "score": 0.968992}, {"source": {"key": "test:CAM-104", "case": "CAM-104", "kind": "test", "title": "frame_after_trigger", "text": "0 Frames innerhalb von 80 ms, genau ein Kamerabild erwartet.", "locator": "acceptance.xml#test-1", "access": "qa", "run": "RUN-740"}, "cosine": 0.58724, "vector_rank": 7, "keyword_rank": 2, "rrf": 0.0707196, "score": 0.949883}, {"source": {"key": "log:CAM-128", "case": "CAM-128", "kind": "log", "title": "Kameraoptik", "text": "07:12:12 · ERROR · Sättigung im oberen Bildviertel erreicht 17 Prozent. Fokus stabil.", "locator": "station.jsonl#L3", "access": "qa", "run": "RUN-742"}, "cosine": 0.69299, "vector_rank": 3, "keyword_rank": null, "rrf": 0.037037, "score": 0.570382}, {"source": {"key": "guide:CAM-139", "case": "CAM-139", "kind": "guide", "title": "Doppelbelichtung pro Takt", "text": "Pulsabstand im aufgezeichneten Signal mit der Entprellzeit abgleichen. Sequenznummern auf doppelte Aufnahme prüfen.", "locator": "runbooks.md#CAM-139", "access": "qa", "run": null}, "cosine": 0.54384, "vector_rank": 9, "keyword_rank": 7, "rrf": 0.0625611, "score": 0.562451}], "actions": ["Zugriffsrechte, Volltext und Vektorsuche geprüft", "Testlauf und Ereignis über Fallkennung verknüpft", "Laufkennung und Originalstellen bestätigt"], "engine": "extractive", "latency_ms": 303.94, "trace_id": "3232bcb18a6bec9290479ad2465e9b87", "input_tokens": 0, "output_tokens": 0}, {"state": "grounded", "case": "PLC-307", "headline": "Quittung bleibt aus", "citations": [{"key": "test:PLC-307", "case": "PLC-307", "kind": "test", "title": "ack_deadline", "text": "SPS-Quittierung fehlt nach Ablauf der Frist von 250 ms.", "locator": "acceptance.xml#test-7", "access": "qa", "run": "RUN-746"}, {"key": "log:PLC-307", "case": "PLC-307", "kind": "log", "title": "SPS-Schnittstelle", "text": "07:16:12 · ERROR · Ergebnis gesendet, Rückmeldung des Controllers nach 250 ms weiterhin offen.", "locator": "station.jsonl#L7", "access": "qa", "run": "RUN-746"}, {"key": "guide:PLC-307", "case": "PLC-307", "kind": "guide", "title": "Quittung bleibt aus", "text": "Aufgezeichnete Anforderung und Quittierungsbit über denselben SPS-Zyklus legen. Sequenzzähler im Busmitschnitt vergleichen.", "locator": "runbooks.md#PLC-307", "access": "qa", "run": null}], "hits": [{"source": {"key": "guide:PLC-307", "case": "PLC-307", "kind": "guide", "title": "Quittung bleibt aus", "text": "Aufgezeichnete Anforderung und Quittierungsbit über denselben SPS-Zyklus legen. Sequenzzähler im Busmitschnitt vergleichen.", "locator": "runbooks.md#PLC-307", "access": "qa", "run": null}, "cosine": 0.55556, "vector_rank": 2, "keyword_rank": 1, "rrf": 0.0784615, "score": 0.78237}, {"source": {"key": "test:PLC-307", "case": "PLC-307", "kind": "test", "title": "ack_deadline", "text": "SPS-Quittierung fehlt nach Ablauf der Frist von 250 ms.", "locator": "acceptance.xml#test-7", "access": "qa", "run": "RUN-746"}, "cosine": 0.61916, "vector_rank": 1, "keyword_rank": 5, "rrf": 0.0744828, "score": 0.781318}, {"source": {"key": "log:PLC-307", "case": "PLC-307", "kind": "log", "title": "SPS-Schnittstelle", "text": "07:16:12 · ERROR · Ergebnis gesendet, Rückmeldung des Controllers nach 250 ms weiterhin offen.", "locator": "station.jsonl#L7", "access": "qa", "run": "RUN-746"}, "cosine": 0.42584, "vector_rank": 3, "keyword_rank": 3, "rrf": 0.0740741, "score": 0.723414}, {"source": {"key": "log:PLC-312", "case": "PLC-312", "kind": "log", "title": "SPS-Schnittstelle", "text": "07:17:12 · ERROR · Bestätigung für Teil 58 gehört laut Sequenzzähler zum vorherigen Takt 57.", "locator": "station.jsonl#L8", "access": "qa", "run": "RUN-747"}, "cosine": 0.39253, "vector_rank": 4, "keyword_rank": 4, "rrf": 0.0714286, "score": 0.490372}, {"source": {"key": "guide:CAM-104", "case": "CAM-104", "kind": "guide", "title": "Bild fehlt nach Lichtschranke", "text": "Triggerflanke und Zeitstempel im Kameraprotokoll vergleichen. Mit gespeicherter Testsequenz die Bildankunft prüfen.", "locator": "runbooks.md#CAM-104", "access": "qa", "run": null}, "cosine": 0.24743, "vector_rank": 12, "keyword_rank": 2, "rrf": 0.0662393, "score": 0.402185}], "actions": ["Zugriffsrechte, Volltext und Vektorsuche geprüft", "Testlauf und Ereignis über Fallkennung verknüpft", "Laufkennung und Originalstellen bestätigt"], "engine": "extractive", "latency_ms": 51.35, "trace_id": "eb065159f390380e09cd0fee53a9bbe5", "input_tokens": 0, "output_tokens": 0}, {"state": "grounded", "case": "OCR-610", "headline": "Zeichen verwechselt", "citations": [{"key": "log:OCR-610", "case": "OCR-610", "kind": "log", "title": "Kennzeichnungsprüfung", "text": "07:22:12 · ERROR · Leser erkennt die Ziffer Null als Buchstaben O. Prüfsumme der Gravur ungültig.", "locator": "station.jsonl#L13", "access": "qa", "run": "RUN-752"}, {"key": "test:OCR-610", "case": "OCR-610", "kind": "test", "title": "serial_charset", "text": "Buchstabe an Position vier der rein numerischen Seriennummer.", "locator": "acceptance.xml#test-13", "access": "qa", "run": "RUN-752"}, {"key": "guide:OCR-610", "case": "OCR-610", "kind": "guide", "title": "Zeichen verwechselt", "text": "Zeichenvorrat der OCR mit dem freigegebenen Nummernformat vergleichen. Ausschnitt der Gravur zur Nachprüfung anzeigen.", "locator": "runbooks.md#OCR-610", "access": "qa", "run": null}], "hits": [{"source": {"key": "test:OCR-610", "case": "OCR-610", "kind": "test", "title": "serial_charset", "text": "Buchstabe an Position vier der rein numerischen Seriennummer.", "locator": "acceptance.xml#test-13", "access": "qa", "run": "RUN-752"}, "cosine": 0.54655, "vector_rank": 2, "keyword_rank": 1, "rrf": 0.0784615, "score": 0.750423}, {"source": {"key": "guide:OCR-610", "case": "OCR-610", "kind": "guide", "title": "Zeichen verwechselt", "text": "Zeichenvorrat der OCR mit dem freigegebenen Nummernformat vergleichen. Ausschnitt der Gravur zur Nachprüfung anzeigen.", "locator": "runbooks.md#OCR-610", "access": "qa", "run": null}, "cosine": 0.57967, "vector_rank": 1, "keyword_rank": 2, "rrf": 0.0784615, "score": 0.723698}, {"source": {"key": "log:OCR-610", "case": "OCR-610", "kind": "log", "title": "Kennzeichnungsprüfung", "text": "07:22:12 · ERROR · Leser erkennt die Ziffer Null als Buchstaben O. Prüfsumme der Gravur ungültig.", "locator": "station.jsonl#L13", "access": "qa", "run": "RUN-752"}, "cosine": 0.4204, "vector_rank": 6, "keyword_rank": 3, "rrf": 0.0703704, "score": 0.665659}, {"source": {"key": "guide:OCR-627", "case": "OCR-627", "kind": "guide", "title": "Beschnitt der Gravur", "text": "Position der Gravur mit dem gespeicherten OCR-Fenster überlagern. Randabstand am Referenzbild messen.", "locator": "runbooks.md#OCR-627", "access": "qa", "run": null}, "cosine": 0.48701, "vector_rank": 3, "keyword_rank": null, "rrf": 0.037037, "score": 0.448585}, {"source": {"key": "test:OCR-627", "case": "OCR-627", "kind": "test", "title": "label_crop", "text": "Sieben statt acht Zeichen im Lesebereich enthalten.", "locator": "acceptance.xml#test-14", "access": "qa", "run": "RUN-753"}, "cosine": 0.4687, "vector_rank": 4, "keyword_rank": null, "rrf": 0.0357143, "score": 0.44139}], "actions": ["Zugriffsrechte, Volltext und Vektorsuche geprüft", "Testlauf und Ereignis über Fallkennung verknüpft", "Laufkennung und Originalstellen bestätigt"], "engine": "extractive", "latency_ms": 43.74, "trace_id": "2fb37637882d85cbbcbb6cd361b70a2b", "input_tokens": 0, "output_tokens": 0}, {"state": "grounded", "case": "DB-501", "headline": "Verbindungspool erschöpft", "citations": [{"key": "log:DB-501", "case": "DB-501", "kind": "log", "title": "Ergebnisarchiv", "text": "07:20:12 · ERROR · Alle 12 Datenbankverbindungen belegt, Wartezeit von 3 s verstrichen.", "locator": "station.jsonl#L11", "access": "qa", "run": "RUN-750"}, {"key": "test:DB-501", "case": "DB-501", "kind": "test", "title": "pool_checkout", "text": "Keine freie Verbindung innerhalb von 3 s erhalten.", "locator": "acceptance.xml#test-11", "access": "qa", "run": "RUN-750"}, {"key": "guide:DB-501", "case": "DB-501", "kind": "guide", "title": "Verbindungspool erschöpft", "text": "Belegungsdauer der Datenbanksitzungen auswerten. Offene Transaktionen im archivierten Ablauf mit der Poolgröße vergleichen.", "locator": "runbooks.md#DB-501", "access": "qa", "run": null}], "hits": [{"source": {"key": "guide:DB-501", "case": "DB-501", "kind": "guide", "title": "Verbindungspool erschöpft", "text": "Belegungsdauer der Datenbanksitzungen auswerten. Offene Transaktionen im archivierten Ablauf mit der Poolgröße vergleichen.", "locator": "runbooks.md#DB-501", "access": "qa", "run": null}, "cosine": 0.61452, "vector_rank": 1, "keyword_rank": 1, "rrf": 0.08, "score": 0.717248}, {"source": {"key": "log:DB-501", "case": "DB-501", "kind": "log", "title": "Ergebnisarchiv", "text": "07:20:12 · ERROR · Alle 12 Datenbankverbindungen belegt, Wartezeit von 3 s verstrichen.", "locator": "station.jsonl#L11", "access": "qa", "run": "RUN-750"}, "cosine": 0.53853, "vector_rank": 2, "keyword_rank": 4, "rrf": 0.0741758, "score": 0.686936}, {"source": {"key": "test:DB-501", "case": "DB-501", "kind": "test", "title": "pool_checkout", "text": "Keine freie Verbindung innerhalb von 3 s erhalten.", "locator": "acceptance.xml#test-11", "access": "qa", "run": "RUN-750"}, "cosine": 0.33592, "vector_rank": 8, "keyword_rank": 3, "rrf": 0.068287, "score": 0.637249}, {"source": {"key": "test:CI-836", "case": "CI-836", "kind": "test", "title": "fixture_available", "text": "Archiv enthält das benötigte Sollbild nicht.", "locator": "acceptance.xml#test-18", "access": "qa", "run": "RUN-757"}, "cosine": 0.37499, "vector_rank": 5, "keyword_rank": 2, "rrf": 0.0729443, "score": 0.49811}, {"source": {"key": "log:DB-518", "case": "DB-518", "kind": "log", "title": "Ergebnisarchiv", "text": "07:21:12 · ERROR · Wiederholung des Exports kollidiert mit dem vorhandenen Schlüssel für Los 82.", "locator": "station.jsonl#L12", "access": "qa", "run": "RUN-751"}, "cosine": 0.47304, "vector_rank": 3, "keyword_rank": null, "rrf": 0.037037, "score": 0.428319}], "actions": ["Zugriffsrechte, Volltext und Vektorsuche geprüft", "Testlauf und Ereignis über Fallkennung verknüpft", "Laufkennung und Originalstellen bestätigt"], "engine": "extractive", "latency_ms": 22.37, "trace_id": "00af761eb41a600dc6f879ed114c8fd5", "input_tokens": 0, "output_tokens": 0}, {"state": "grounded", "case": "ML-714", "headline": "Zu viele Gutteile abgelehnt", "citations": [{"key": "log:ML-714", "case": "ML-714", "kind": "log", "title": "Modellprüfung", "text": "07:25:12 · ERROR · Zwölf einwandfreie Referenzteile als fehlerhaft klassifiziert. Falschausschuss gestiegen.", "locator": "station.jsonl#L16", "access": "qa", "run": "RUN-755"}, {"key": "test:ML-714", "case": "ML-714", "kind": "test", "title": "false_reject_rate", "text": "Ausschuss bei Gutteilen 12 von 100, zulässig höchstens 2 von 100.", "locator": "acceptance.xml#test-16", "access": "qa", "run": "RUN-755"}, {"key": "guide:ML-714", "case": "ML-714", "kind": "guide", "title": "Zu viele Gutteile abgelehnt", "text": "Konfusionsmatrix auf dem freigegebenen Gutteilsatz prüfen. Entscheidungsgrenze und Modellversion mit dem Referenzlauf vergleichen.", "locator": "runbooks.md#ML-714", "access": "qa", "run": null}], "hits": [{"source": {"key": "guide:ML-714", "case": "ML-714", "kind": "guide", "title": "Zu viele Gutteile abgelehnt", "text": "Konfusionsmatrix auf dem freigegebenen Gutteilsatz prüfen. Entscheidungsgrenze und Modellversion mit dem Referenzlauf vergleichen.", "locator": "runbooks.md#ML-714", "access": "qa", "run": null}, "cosine": 0.52501, "vector_rank": 1, "keyword_rank": 1, "rrf": 0.08, "score": 0.768021}, {"source": {"key": "log:ML-714", "case": "ML-714", "kind": "log", "title": "Modellprüfung", "text": "07:25:12 · ERROR · Zwölf einwandfreie Referenzteile als fehlerhaft klassifiziert. Falschausschuss gestiegen.", "locator": "station.jsonl#L16", "access": "qa", "run": "RUN-755"}, "cosine": 0.37901, "vector_rank": 9, "keyword_rank": null, "rrf": 0.030303, "score": 0.658457}, {"source": {"key": "guide:PLC-312", "case": "PLC-312", "kind": "guide", "title": "Veraltete Rückmeldung", "text": "Teilkennung des Prüfauftrags und des Antworttelegramms gemeinsam auswerten. Erste Abweichung der Zähler markieren.", "locator": "runbooks.md#PLC-312", "access": "qa", "run": null}, "cosine": 0.45449, "vector_rank": 2, "keyword_rank": null, "rrf": 0.0384615, "score": 0.431668}, {"source": {"key": "log:PLC-312", "case": "PLC-312", "kind": "log", "title": "SPS-Schnittstelle", "text": "07:17:12 · ERROR · Bestätigung für Teil 58 gehört laut Sequenzzähler zum vorherigen Takt 57.", "locator": "station.jsonl#L8", "access": "qa", "run": "RUN-747"}, "cosine": 0.32252, "vector_rank": 16, "keyword_rank": 2, "rrf": 0.0634615, "score": 0.425839}, {"source": {"key": "log:OCR-610", "case": "OCR-610", "kind": "log", "title": "Kennzeichnungsprüfung", "text": "07:22:12 · ERROR · Leser erkennt die Ziffer Null als Buchstaben O. Prüfsumme der Gravur ungültig.", "locator": "station.jsonl#L13", "access": "qa", "run": "RUN-752"}, "cosine": 0.41498, "vector_rank": 4, "keyword_rank": null, "rrf": 0.0357143, "score": 0.397052}], "actions": ["Zugriffsrechte, Volltext und Vektorsuche geprüft", "Testlauf und Ereignis über Fallkennung verknüpft", "Laufkennung und Originalstellen bestätigt"], "engine": "extractive", "latency_ms": 44.57, "trace_id": "a78ccbc56c631781e3f72f4c5c0e6b31", "input_tokens": 0, "output_tokens": 0}, {"state": "grounded", "case": "NET-403", "headline": "Uhren laufen auseinander", "citations": [{"key": "log:NET-403", "case": "NET-403", "kind": "log", "title": "Zeitabgleich", "text": "07:18:12 · ERROR · PTP-Versatz zwischen Kamera und Prüfserver beträgt 18 ms. Frames vollständig.", "locator": "station.jsonl#L9", "access": "qa", "run": "RUN-748"}, {"key": "test:NET-403", "case": "NET-403", "kind": "test", "title": "clock_offset", "text": "Zeitdifferenz 18 ms liegt über dem Synchronisationslimit von 2 ms.", "locator": "acceptance.xml#test-9", "access": "qa", "run": "RUN-748"}, {"key": "guide:NET-403", "case": "NET-403", "kind": "guide", "title": "Uhren laufen auseinander", "text": "Zeitquelle beider Geräte in den Diagnoseprotokollen vergleichen. Offsetverlauf zum selben Messzeitpunkt prüfen.", "locator": "runbooks.md#NET-403", "access": "qa", "run": null}], "hits": [{"source": {"key": "guide:NET-403", "case": "NET-403", "kind": "guide", "title": "Uhren laufen auseinander", "text": "Zeitquelle beider Geräte in den Diagnoseprotokollen vergleichen. Offsetverlauf zum selben Messzeitpunkt prüfen.", "locator": "runbooks.md#NET-403", "access": "qa", "run": null}, "cosine": 0.6862, "vector_rank": 2, "keyword_rank": 1, "rrf": 0.0784615, "score": 0.777821}, {"source": {"key": "log:NET-403", "case": "NET-403", "kind": "log", "title": "Zeitabgleich", "text": "07:18:12 · ERROR · PTP-Versatz zwischen Kamera und Prüfserver beträgt 18 ms. Frames vollständig.", "locator": "station.jsonl#L9", "access": "qa", "run": "RUN-748"}, "cosine": 0.63638, "vector_rank": 3, "keyword_rank": 4, "rrf": 0.0727513, "score": 0.76761}, {"source": {"key": "guide:CAM-104", "case": "CAM-104", "kind": "guide", "title": "Bild fehlt nach Lichtschranke", "text": "Triggerflanke und Zeitstempel im Kameraprotokoll vergleichen. Mit gespeicherter Testsequenz die Bildankunft prüfen.", "locator": "runbooks.md#CAM-104", "access": "qa", "run": null}, "cosine": 0.69098, "vector_rank": 1, "keyword_rank": 2, "rrf": 0.0784615, "score": 0.747971}, {"source": {"key": "test:NET-403", "case": "NET-403", "kind": "test", "title": "clock_offset", "text": "Zeitdifferenz 18 ms liegt über dem Synchronisationslimit von 2 ms.", "locator": "acceptance.xml#test-9", "access": "qa", "run": "RUN-748"}, "cosine": 0.46181, "vector_rank": 9, "keyword_rank": null, "rrf": 0.030303, "score": 0.647047}, {"source": {"key": "log:CAM-104", "case": "CAM-104", "kind": "log", "title": "Kameratrigger", "text": "07:10:12 · ERROR · Trigger empfangen, kein Frame im Wartefenster von 80 ms. Bildpuffer blieb leer.", "locator": "station.jsonl#L1", "access": "qa", "run": "RUN-740"}, "cosine": 0.48257, "vector_rank": 8, "keyword_rank": null, "rrf": 0.03125, "score": 0.61102}], "actions": ["Zugriffsrechte, Volltext und Vektorsuche geprüft", "Testlauf und Ereignis über Fallkennung verknüpft", "Laufkennung und Originalstellen bestätigt"], "engine": "extractive", "latency_ms": 39.44, "trace_id": "87c593a6a3f6ac7547e4479f46315aad", "input_tokens": 0, "output_tokens": 0}, {"state": "ambiguous", "case": null, "headline": "Bitte Fehlercode oder Testlauf ergänzen.", "citations": [], "hits": [{"source": {"key": "log:PLC-307", "case": "PLC-307", "kind": "log", "title": "SPS-Schnittstelle", "text": "07:16:12 · ERROR · Ergebnis gesendet, Rückmeldung des Controllers nach 250 ms weiterhin offen.", "locator": "station.jsonl#L7", "access": "qa", "run": "RUN-746"}, "cosine": 0.5851, "vector_rank": 3, "keyword_rank": 11, "rrf": 0.0656085, "score": 1.163486}, {"source": {"key": "guide:PLC-307", "case": "PLC-307", "kind": "guide", "title": "Quittung bleibt aus", "text": "Aufgezeichnete Anforderung und Quittierungsbit über denselben SPS-Zyklus legen. Sequenzzähler im Busmitschnitt vergleichen.", "locator": "runbooks.md#PLC-307", "access": "qa", "run": null}, "cosine": 0.45823, "vector_rank": 12, "keyword_rank": 5, "rrf": 0.0622605, "score": 1.121381}, {"source": {"key": "test:PLC-307", "case": "PLC-307", "kind": "test", "title": "ack_deadline", "text": "SPS-Quittierung fehlt nach Ablauf der Frist von 250 ms.", "locator": "acceptance.xml#test-7", "access": "qa", "run": "RUN-746"}, "cosine": 0.45075, "vector_rank": 15, "keyword_rank": 17, "rrf": 0.0500313, "score": 1.102861}, {"source": {"key": "guide:CAM-104", "case": "CAM-104", "kind": "guide", "title": "Bild fehlt nach Lichtschranke", "text": "Triggerflanke und Zeitstempel im Kameraprotokoll vergleichen. Mit gespeicherter Testsequenz die Bildankunft prüfen.", "locator": "runbooks.md#CAM-104", "access": "qa", "run": null}, "cosine": 0.44189, "vector_rank": 16, "keyword_rank": 1, "rrf": 0.065, "score": 1.067165}, {"source": {"key": "log:CAM-104", "case": "CAM-104", "kind": "log", "title": "Kameratrigger", "text": "07:10:12 · ERROR · Trigger empfangen, kein Frame im Wartefenster von 80 ms. Bildpuffer blieb leer.", "locator": "station.jsonl#L1", "access": "qa", "run": "RUN-740"}, "cosine": 0.3968, "vector_rank": 25, "keyword_rank": 7, "rrf": 0.0526662, "score": 1.037344}], "actions": ["Zugriffsrechte, Volltext und Vektorsuche geprüft", "Keine eindeutige oder vollständige Quellenkette"], "engine": "extractive", "latency_ms": 28.92, "trace_id": "2b3783f1ddfd979cdbfb427fed862d78", "input_tokens": 0, "output_tokens": 0}, {"state": "insufficient", "case": null, "headline": "Dazu fehlen belastbare Belege.", "citations": [], "hits": [{"source": {"key": "test:CAL-216", "case": "CAL-216", "kind": "test", "title": "metric_units", "text": "Messwert 24000 statt 24 Millimeter für das Normal.", "locator": "acceptance.xml#test-6", "access": "qa", "run": "RUN-745"}, "cosine": 0.30106, "vector_rank": 1, "keyword_rank": null, "rrf": 0.04, "score": 0.320549}, {"source": {"key": "guide:ML-703", "case": "ML-703", "kind": "guide", "title": "Veränderte Eingabeverteilung", "text": "Histogramme der Trainingsbilder und der aktuellen Charge vergleichen. Abweichungen nach Beleuchtungsprofil getrennt auswerten.", "locator": "runbooks.md#ML-703", "access": "qa", "run": null}, "cosine": 0.28201, "vector_rank": 2, "keyword_rank": null, "rrf": 0.0384615, "score": 0.301126}, {"source": {"key": "log:CAL-216", "case": "CAL-216", "kind": "log", "title": "Kalibrierung", "text": "07:15:12 · ERROR · Referenzdurchmesser um Faktor 1000 zu groß. Skalierung in Mikrometern geladen.", "locator": "station.jsonl#L6", "access": "qa", "run": "RUN-745"}, "cosine": 0.19357, "vector_rank": 4, "keyword_rank": null, "rrf": 0.0357143, "score": 0.282944}, {"source": {"key": "test:ML-703", "case": "ML-703", "kind": "test", "title": "brightness_drift", "text": "Population Stability Index 0,31 überschreitet die Warnschwelle 0,20.", "locator": "acceptance.xml#test-15", "access": "qa", "run": "RUN-754"}, "cosine": 0.20867, "vector_rank": 3, "keyword_rank": null, "rrf": 0.037037, "score": 0.277468}, {"source": {"key": "guide:CAL-216", "case": "CAL-216", "kind": "guide", "title": "Falsche Maßeinheit", "text": "Einheit der gespeicherten Maßstabstabelle mit der Einheit des Exportformats abgleichen. Umrechnung am Referenzteil nachvollziehen.", "locator": "runbooks.md#CAL-216", "access": "qa", "run": null}, "cosine": 0.17344, "vector_rank": 6, "keyword_rank": null, "rrf": 0.0333333, "score": 0.273798}], "actions": ["Zugriffsrechte, Volltext und Vektorsuche geprüft", "Keine eindeutige oder vollständige Quellenkette"], "engine": "extractive", "latency_ms": 24.83, "trace_id": "0b94c78183f1e2ed5a7eb614973cac2f", "input_tokens": 0, "output_tokens": 0}]};</script><script>document.addEventListener('DOMContentLoaded',()=>{"use strict";
+const $ = (id) => document.getElementById(id);
+const make = (tag, text, cls) => {
+  const x = document.createElement(tag);
+  if (text != null) x.textContent = text;
+  if (cls) x.className = cls;
+  return x;
+};
+const show = (id, text) => {
+  $(id).textContent = text;
+};
+const labels = {
+  log: "Ereignisprotokoll",
+  test: "JUnit-Test",
+  guide: "Prüfanleitung",
+  ticket: "Jira",
+  page: "Confluence",
+};
+const kinds = {
+  log: "Beobachtung",
+  test: "Prüfergebnis",
+  guide: "Nächster Prüfschritt",
+  ticket: "Ticket",
+  page: "Dokumentation",
+};
+const offline = !!window.SNAPSHOT;
+let data,
+  answer,
+  active = -1,
+  ticket = 0;
+function selectSource(src) {
+  show("sourceTitle", src.title);
+  show("loc", src.locator);
+  show("quote", src.text);
+  for (const el of document.querySelectorAll("[data-id]")) {
+    el.classList.toggle("active", el.dataset.id === src.key);
+    el.setAttribute("aria-pressed", String(el.dataset.id === src.key));
+  }
+}
+function sourceButton(doc, css) {
+  const button = make("button", null, css);
+  button.dataset.id = doc.key;
+  button.onclick = () => selectSource(doc);
+  return button;
+}
+function render(result) {
+  answer = result;
+  $("answer").hidden = false;
+  $("export").disabled = false;
+  const ok = result.state === "grounded";
+  show(
+    "state",
+    ok
+      ? "Belege verknüpft"
+      : result.state === "ambiguous"
+        ? "Rückfrage nötig"
+        : "Kein Beleg",
+  );
+  $("state").classList.toggle("warn", !ok);
+  show("title", result.headline);
+  show("code", result.case || "");
+  show("run", result.citations.find((d) => d.run)?.run || "");
+  show(
+    "help",
+    ok
+      ? ""
+      : result.hits.length
+        ? "Die Suchtreffer reichen für eine eindeutige Antwort nicht aus."
+        : "Prüfe die Kennung oder wähle einen anderen Fall.",
+  );
+  $("evidence").replaceChildren();
+  result.citations.forEach((doc, i) => {
+    const b = sourceButton(doc, "snippet"),
+      t = make("span");
+    t.append(make("b", kinds[doc.kind]), make("em", doc.text));
+    b.append(make("span", "0" + (i + 1)), t, make("span", "›"));
+    $("evidence").append(b);
+  });
+  const engines = {
+    extractive: "Lokale Quellenauswahl",
+    local: "Lokales Sprachmodell",
+    openai: "OpenAI",
+    azure: "Azure OpenAI",
+    fallback: "Lokale Ausweichlogik",
+  };
+  show(
+    "engine",
+    engines[result.engine] + " · " + result.citations.length + " Belege",
+  );
+  show(
+    "latency",
+    Math.round(result.latency_ms) + " ms" + (offline ? " im Testlauf" : ""),
+  );
+  $("ranking").replaceChildren();
+  result.hits.forEach((hit, i) => {
+    const d = hit.source,
+      r = sourceButton(d, "rank");
+    r.append(
+      make("span", String(i + 1).padStart(2, "0")),
+      make("span", labels[d.kind] + " · " + d.case),
+      make("small", hit.score.toFixed(3).replace(".", ",")),
+    );
+    $("ranking").append(r);
+  });
+  const focus = result.citations[0] || result.hits[0]?.source;
+  if (focus) selectSource(focus);
+  else {
+    show("sourceTitle", "Keine Quelle");
+    show("loc", "");
+    show("quote", "Keine passenden Daten gefunden.");
+  }
+  show(
+    "hint",
+    result.hits.length
+      ? "Rangwerte dienen dem Vergleich. Sie sind keine Wahrscheinlichkeiten."
+      : "",
+  );
+  $("actions").replaceChildren(...result.actions.map((x) => make("li", x)));
+  show("trace", result.trace_id);
+}
+async function run(index = -1) {
+  const token = ++ticket;
+  if (index >= 0) $("q").value = data.questions[index][1];
+  else if (offline)
+    index = data.questions.findIndex(([, s]) => s === $("q").value);
+  if (offline && index < 0) return;
+  active = index;
+  [...$("cases").children].forEach((el, i) =>
+    el.classList.toggle("picked", i === index),
+  );
+  $("go").disabled = true;
+  $("export").disabled = true;
+  $("answer").hidden = true;
+  show("status", "Quellen werden geprüft …");
+  try {
+    let result;
+    if (offline) {
+      result = data.answers[index];
+    } else {
+      const response = await fetch("/v1/investigate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: $("q").value }),
+      });
+      if (!response.ok) throw Error(String(response.status));
+      result = await response.json();
+    }
+    if (token !== ticket) return;
+    show(
+      "status",
+      offline
+        ? "Gespeicherte Auswertung · Wähle einen Beispielfall. Eigene Fragen sind in der Serverversion möglich."
+        : "Freie Eingabe · Ausschließlich synthetische Testdaten verwenden.",
+    );
+    render(result);
+  } catch (e) {
+    if (token === ticket)
+      show(
+        "status",
+        e.message === "401"
+          ? "Anmeldung über das OIDC-Gateway erforderlich."
+          : e.message === "422"
+            ? "Diese Eingabe kann nicht verarbeitet werden."
+            : "Die Analyse ist momentan nicht verfügbar.",
+      );
+  } finally {
+    if (token === ticket) $("go").disabled = false;
+  }
+}
+function stat(id, label, val) {
+  const row = make("div", null, "stat");
+  row.append(make("span", label), make("b", val));
+  $(id).append(row);
+}
+function metrics() {
+  const m = data[$("group").value];
+  show(
+    "definition",
+    "Anteil der gesuchten Belege unter den ersten fünf Treffern, gemittelt über " +
+      m.positive +
+      " Fachfragen.",
+  );
+  $("bars").replaceChildren();
+  for (const [key, name] of Object.entries({
+    fts: "Volltext",
+    vector: "Vektoren",
+    rrf: "Hybrid · RRF",
+    rerank: "Re-Ranking",
+  })) {
+    const row = make("div", null, "metric"),
+      bar = make("progress"),
+      label = make("label", name);
+    bar.id = "bar-" + key;
+    bar.max = 1;
+    bar.value = m.metrics[key].recall_at_5;
+    label.htmlFor = bar.id;
+    row.append(
+      label,
+      bar,
+      make("b", (bar.value * 100).toFixed(1).replace(".", ",") + " %"),
+    );
+    $("bars").append(row);
+  }
+  $("outcomes").replaceChildren();
+  $("misses").replaceChildren();
+  stat("outcomes", "Richtiger Fall", m.correct + " / " + m.positive);
+  stat("outcomes", "Antwort zurückgehalten", m.abstain_positive);
+  stat(
+    "outcomes",
+    "Falscher Fall",
+    m.positive - m.abstain_positive - m.correct,
+  );
+  if (m.out_of_scope)
+    stat(
+      "outcomes",
+      "Fachfremde Fragen abgewiesen",
+      m.out_of_scope - m.false_match + " / " + m.out_of_scope,
+    );
+  m.misses.forEach((d) =>
+    stat(
+      "misses",
+      d.question,
+      (d.expected || "–") + " → " + (d.predicted || "offen"),
+    ),
+  );
+  show(
+    "load",
+    data.load.latency.count +
+      " Anfragen in " +
+      data.load.concurrent_coroutines +
+      " parallelen Abläufen. Die p95-Latenz lag bei " +
+      Math.round(data.load.latency.p95_ms) +
+      " ms. Gemessen im Python-Prozess ohne Sprachmodell und Netzwerk.",
+  );
+  show(
+    "model",
+    data.llm.first_choice_correct +
+      " von " +
+      data.llm.results.length +
+      " Fragen erhielten die bevorzugte Quelle an erster Stelle. Das lokale Modell bestimmt die Reihenfolge. Der Wortlaut bleibt an die Originalstellen gebunden.",
+  );
+}
+function tab(stats) {
+  $("investigation").hidden = stats;
+  $("comparison").hidden = !stats;
+  $("analysis").classList.toggle("selected", !stats);
+  $("stats").classList.toggle("selected", stats);
+}
+async function boot() {
+  if (offline) data = window.SNAPSHOT;
+  else data = await (await fetch("/v1/examples")).json();
+  show("mode", offline ? "Offline-Demo" : "Servermodus");
+  $("q").readOnly = offline;
+  if (offline) show("go", "Nächster Fall →");
+  data.questions.forEach(([name], index) => {
+    const b = make("button", name);
+    b.onclick = () => run(index);
+    $("cases").append(b);
+  });
+  $("form").onsubmit = (e) => {
+    e.preventDefault();
+    run(offline ? (active + 1) % data.questions.length : -1);
+  };
+  $("analysis").onclick = () => tab(false);
+  $("stats").onclick = () => tab(true);
+  $("group").onchange = metrics;
+  $("export").onclick = () => {
+    const report = [
+      "TracePilot QA · Diagnose",
+      answer.headline,
+      answer.case || "",
+      ...answer.citations.map(
+        (d) => labels[d.kind] + " · " + d.locator + "\n" + d.text,
+      ),
+      "Trace-ID " + answer.trace_id,
+    ].join("\n\n");
+    const a = make("a");
+    a.href = URL.createObjectURL(
+      new Blob([report], { type: "text/plain;charset=utf-8" }),
+    );
+    a.download = "Diagnose-" + (answer.case || "offen") + ".txt";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  metrics();
+  await run(0);
+}
+boot().catch(() =>
+  show("status", "Die Beispieldaten konnten nicht geladen werden."),
+);
+
+});</script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" fill="none" aria-hidden="true"><path d="M2 5h16l5 6h10M2 16h10l6 10h15M2 26h6" stroke="#82e2c6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="5" r="3" fill="#ffb571"/></svg>TracePilot <span>QA</span></div>
+ <nav aria-label="Ansicht"><button id="analysis" class="selected">Diagnose</button><button id="stats">Suchqualität</button></nav>
+ <div id="mode">Verbinde …</div>
+</div></header>
+<main class="wrap">
+<section id="investigation">
+ <div class="top"><div><div class="over">INDUSTRIELLE BILDVERARBEITUNG</div><h1>Fehleranalyse</h1></div><button id="export" class="outline" disabled>↓ Bericht speichern</button></div>
+ <form id="form"><label for="q">Frage zum Testlauf</label><div class="search">
+ <svg height="23" width="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M16 16l5 5"/></svg>
+ <input id="q" minlength="3" maxlength="550" autocomplete="off" placeholder="Fehlercode, Lauf oder Frage eingeben" required>
+ <button class="primary" id="go">Analysieren ↗</button></div></form>
+ <div id="cases" aria-label="Beispielfragen"></div>
+ <p id="status" role="status"></p>
+ <div id="answer" hidden>
+ <div class="columns">
+ <article class="card lead">
+   <div class="kicker"><span id="state"></span><span id="code"></span><span id="run"></span></div>
+   <h2 id="title"></h2>
+   <p id="help"></p>
+   <div id="evidence"></div>
+   <div class="byline"><span id="engine"></span><span id="latency"></span></div>
+ </article>
+ <aside class="card"><div class="over">QUELLENPRÜFUNG</div>
+   <h2 id="sourceTitle">Originalstelle</h2><code id="loc"></code><blockquote id="quote"></blockquote>
+   <h3>Treffer der Suche</h3><div id="ranking"></div>
+   <p class="note" id="hint">Rangwerte dienen dem Vergleich. Sie sind keine Wahrscheinlichkeiten.</p>
+ </aside>
+ </div>
+ <details class="card" id="steps"><summary>Analyseweg und Trace-ID</summary><ol id="actions"></ol><code id="trace"></code></details>
+ </div>
+</section>
+<section id="comparison" hidden>
+ <div class="top"><div><div class="over">REPRODUZIERBARER TEST</div><h1>Suchqualität</h1></div><select id="group" aria-label="Datensatz"><option value="challenge">Neue Fragen</option><option value="development">Entwicklungsfragen</option></select></div>
+ <div class="columns"><article class="card"><h2>Recall@5</h2><p id="definition"></p><div id="bars"></div><p class="note">Je Fall zählen Log, fehlgeschlagener Test und Prüfanleitung. Interne Tickets bleiben ausgeblendet.</p></article>
+ <article class="card"><h2>Fallzuordnung</h2><div id="outcomes"></div><p class="note">Die Rangfolge der Quellen und die Entscheidung für einen Fall werden getrennt bewertet.</p></article></div>
+ <article class="card space"><h2>Wo die Zuordnung scheitert</h2><div id="misses"></div></article>
+ <div class="columns"><article class="card"><h2>Simulierter Lasttest</h2><p id="load"></p></article><article class="card"><h2>Lokales Sprachmodell</h2><p id="model"></p></article></div>
+</section>
+<footer>TracePilot QA <span id="foot">Synthetische Prüfstation · Keine Anlagensteuerung</span></footer>
+</main>
+</body></html>

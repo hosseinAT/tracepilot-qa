@@ -1,0 +1,56 @@
+<testsuite name="station_acceptance">
+  <testcase name="frame_after_trigger" classname="CAM-104" time="0.45" run="RUN-740">
+    <failure type="AssertionError">0 Frames innerhalb von 80 ms, genau ein Kamerabild erwartet.</failure>
+  </testcase>
+  <testcase name="reference_focus" classname="CAM-115" time="0.45" run="RUN-741">
+    <failure type="AssertionError">Modulationskontrast 0,38 unterschreitet die Grenze 0,72.</failure>
+  </testcase>
+  <testcase name="surface_exposure" classname="CAM-128" time="0.45" run="RUN-742">
+    <failure type="AssertionError">17 Prozent überbelichtete Pixel bei maximal 3 Prozent erlaubt.</failure>
+  </testcase>
+  <testcase name="single_capture" classname="CAM-139" time="0.45" run="RUN-743">
+    <failure type="AssertionError">Zwei Aufnahmen für einen einzigen Impuls, erwartet ist ein Bild.</failure>
+  </testcase>
+  <testcase name="reprojection_error" classname="CAL-201" time="0.45" run="RUN-744">
+    <failure type="AssertionError">RMS 1,6 px überschreitet die Toleranz von 0,4 px.</failure>
+  </testcase>
+  <testcase name="metric_units" classname="CAL-216" time="0.45" run="RUN-745">
+    <failure type="AssertionError">Messwert 24000 statt 24 Millimeter für das Normal.</failure>
+  </testcase>
+  <testcase name="ack_deadline" classname="PLC-307" time="0.45" run="RUN-746">
+    <failure type="AssertionError">SPS-Quittierung fehlt nach Ablauf der Frist von 250 ms.</failure>
+  </testcase>
+  <testcase name="ack_sequence" classname="PLC-312" time="0.45" run="RUN-747">
+    <failure type="AssertionError">Bestätigte ID 57 stimmt nicht mit erwarteter ID 58 überein.</failure>
+  </testcase>
+  <testcase name="clock_offset" classname="NET-403" time="0.45" run="RUN-748">
+    <failure type="AssertionError">Zeitdifferenz 18 ms liegt über dem Synchronisationslimit von 2 ms.</failure>
+  </testcase>
+  <testcase name="packet_integrity" classname="NET-421" time="0.45" run="RUN-749">
+    <failure type="AssertionError">Paketverlust 32, zulässig sind null fehlende Pakete.</failure>
+  </testcase>
+  <testcase name="pool_checkout" classname="DB-501" time="0.45" run="RUN-750">
+    <failure type="AssertionError">Keine freie Verbindung innerhalb von 3 s erhalten.</failure>
+  </testcase>
+  <testcase name="idempotent_export" classname="DB-518" time="0.45" run="RUN-751">
+    <failure type="AssertionError">Zweiter Export liefert Schlüsselkonflikt statt derselben Ergebnisreferenz.</failure>
+  </testcase>
+  <testcase name="serial_charset" classname="OCR-610" time="0.45" run="RUN-752">
+    <failure type="AssertionError">Buchstabe an Position vier der rein numerischen Seriennummer.</failure>
+  </testcase>
+  <testcase name="label_crop" classname="OCR-627" time="0.45" run="RUN-753">
+    <failure type="AssertionError">Sieben statt acht Zeichen im Lesebereich enthalten.</failure>
+  </testcase>
+  <testcase name="brightness_drift" classname="ML-703" time="0.45" run="RUN-754">
+    <failure type="AssertionError">Population Stability Index 0,31 überschreitet die Warnschwelle 0,20.</failure>
+  </testcase>
+  <testcase name="false_reject_rate" classname="ML-714" time="0.45" run="RUN-755">
+    <failure type="AssertionError">Ausschuss bei Gutteilen 12 von 100, zulässig höchstens 2 von 100.</failure>
+  </testcase>
+  <testcase name="repeatability" classname="CI-811" time="0.45" run="RUN-756">
+    <failure type="AssertionError">Zwei von drei Wiederholungen mit unterschiedlichem Ausgang.</failure>
+  </testcase>
+  <testcase name="fixture_available" classname="CI-836" time="0.45" run="RUN-757">
+    <failure type="AssertionError">Archiv enthält das benötigte Sollbild nicht.</failure>
+  </testcase>
+</testsuite>

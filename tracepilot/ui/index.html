@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TracePilot QA · Fehleranalyse</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" fill="none" aria-hidden="true"><path d="M2 5h16l5 6h10M2 16h10l6 10h15M2 26h6" stroke="#82e2c6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="5" r="3" fill="#ffb571"/></svg>TracePilot <span>QA</span></div>
+ <nav aria-label="Ansicht"><button id="analysis" class="selected">Diagnose</button><button id="stats">Suchqualität</button></nav>
+ <div id="mode">Verbinde …</div>
+</div></header>
+<main class="wrap">
+<section id="investigation">
+ <div class="top"><div><div class="over">INDUSTRIELLE BILDVERARBEITUNG</div><h1>Fehleranalyse</h1></div><button id="export" class="outline" disabled>↓ Bericht speichern</button></div>
+ <form id="form"><label for="q">Frage zum Testlauf</label><div class="search">
+ <svg height="23" width="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M16 16l5 5"/></svg>
+ <input id="q" minlength="3" maxlength="550" autocomplete="off" placeholder="Fehlercode, Lauf oder Frage eingeben" required>
+ <button class="primary" id="go">Analysieren ↗</button></div></form>
+ <div id="cases" aria-label="Beispielfragen"></div>
+ <p id="status" role="status"></p>
+ <div id="answer" hidden>
+ <div class="columns">
+ <article class="card lead">
+   <div class="kicker"><span id="state"></span><span id="code"></span><span id="run"></span></div>
+   <h2 id="title"></h2>
+   <p id="help"></p>
+   <div id="evidence"></div>
+   <div class="byline"><span id="engine"></span><span id="latency"></span></div>
+ </article>
+ <aside class="card"><div class="over">QUELLENPRÜFUNG</div>
+   <h2 id="sourceTitle">Originalstelle</h2><code id="loc"></code><blockquote id="quote"></blockquote>
+   <h3>Treffer der Suche</h3><div id="ranking"></div>
+   <p class="note" id="hint">Rangwerte dienen dem Vergleich. Sie sind keine Wahrscheinlichkeiten.</p>
+ </aside>
+ </div>
+ <details class="card" id="steps"><summary>Analyseweg und Trace-ID</summary><ol id="actions"></ol><code id="trace"></code></details>
+ </div>
+</section>
+<section id="comparison" hidden>
+ <div class="top"><div><div class="over">REPRODUZIERBARER TEST</div><h1>Suchqualität</h1></div><select id="group" aria-label="Datensatz"><option value="challenge">Neue Fragen</option><option value="development">Entwicklungsfragen</option></select></div>
+ <div class="columns"><article class="card"><h2>Recall@5</h2><p id="definition"></p><div id="bars"></div><p class="note">Je Fall zählen Log, fehlgeschlagener Test und Prüfanleitung. Interne Tickets bleiben ausgeblendet.</p></article>
+ <article class="card"><h2>Fallzuordnung</h2><div id="outcomes"></div><p class="note">Die Rangfolge der Quellen und die Entscheidung für einen Fall werden getrennt bewertet.</p></article></div>
+ <article class="card space"><h2>Wo die Zuordnung scheitert</h2><div id="misses"></div></article>
+ <div class="columns"><article class="card"><h2>Simulierter Lasttest</h2><p id="load"></p></article><article class="card"><h2>Lokales Sprachmodell</h2><p id="model"></p></article></div>
+</section>
+<footer>TracePilot QA <span id="foot">Synthetische Prüfstation · Keine Anlagensteuerung</span></footer>
+</main>
+</body></html>

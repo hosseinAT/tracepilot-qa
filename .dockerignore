@@ -1,0 +1,10 @@
+**
+!requirements.txt
+!tracepilot/
+!tracepilot/**
+!examples/
+!examples/**
+!benchmarks/
+!benchmarks/**
+**/__pycache__/
+**/*.pyc

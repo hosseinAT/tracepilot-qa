@@ -1,0 +1,65 @@
+{
+  "model": "Qwen3-0.6B-Q8_0",
+  "first_choice_correct": 3,
+  "latency": {
+    "count": 6,
+    "median_ms": 3399.84,
+    "p95_ms": 5687.02
+  },
+  "results": [
+    {
+      "question": "Was soll ich bei CAM-104 prüfen?",
+      "case_matches": true,
+      "preferred": "guide",
+      "chosen": "test",
+      "duration_ms": 5687.02,
+      "prompt_tokens": 698,
+      "completion_tokens": 36
+    },
+    {
+      "question": "Welche Prüfung schlägt bei PLC-307 fehl?",
+      "case_matches": true,
+      "preferred": "test",
+      "chosen": "test",
+      "duration_ms": 3394.9,
+      "prompt_tokens": 706,
+      "completion_tokens": 32
+    },
+    {
+      "question": "Was meldet das Log bei NET-421?",
+      "case_matches": true,
+      "preferred": "log",
+      "chosen": "log",
+      "duration_ms": 3382.17,
+      "prompt_tokens": 691,
+      "completion_tokens": 36
+    },
+    {
+      "question": "Which diameter does CAL-216 expect?",
+      "case_matches": true,
+      "preferred": "test",
+      "chosen": "test",
+      "duration_ms": 3132.83,
+      "prompt_tokens": 690,
+      "completion_tokens": 36
+    },
+    {
+      "question": "Wie gehe ich bei OCR-627 zur Prüfung vor?",
+      "case_matches": true,
+      "preferred": "guide",
+      "chosen": "test",
+      "duration_ms": 3404.77,
+      "prompt_tokens": 686,
+      "completion_tokens": 33
+    },
+    {
+      "question": "Was ist bei CI-836 passiert?",
+      "case_matches": true,
+      "preferred": "log",
+      "chosen": "test",
+      "duration_ms": 3777.14,
+      "prompt_tokens": 674,
+      "completion_tokens": 36
+    }
+  ]
+}

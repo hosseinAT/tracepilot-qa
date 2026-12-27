@@ -1,0 +1,43 @@
+stages: [verify, package]
+variables:
+  OPENBLAS_NUM_THREADS: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+verify:
+  stage: verify
+  image: python:3.12-bookworm
+  services:
+    - name: pgvector/pgvector:pg17
+      alias: db
+  variables:
+    POSTGRES_HOST_AUTH_METHOD: trust
+    POSTGRES_USER: tracepilot
+    POSTGRES_DB: tracepilot
+    TRACE_AUTH: demo
+    TRACE_DB: postgresql://tracepilot@db:5432/tracepilot
+  script:
+    - python -m pip install -r requirements-dev.txt
+    - python -m pip check
+    - bash scripts/verify.sh
+    - python -m playwright install --with-deps --only-shell chromium
+    - python scripts/browser.py
+  artifacts:
+    when: always
+    reports:
+      junit: runtime/junit.xml
+    paths: [runtime/metrics.json, runtime/TracePilot-Demo.html]
+    expire_in: 7 days
+
+image:
+  stage: package
+  image:
+    name: moby/buildkit:rootless
+    entrypoint: [""]
+  variables:
+    BUILDKITD_FLAGS: --oci-worker-no-process-sandbox
+  script:
+    - buildctl-daemonless.sh build --frontend dockerfile.v0 --local context=. --local dockerfile=. --output type=oci,dest=tracepilot.oci
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  artifacts:
+    paths: [tracepilot.oci]
+    expire_in: 1 day

@@ -1,0 +1,18 @@
+{"code": "CAM-104", "run": "RUN-740", "time": "07:10:12", "level": "ERROR", "component": "Kameratrigger", "message": "Trigger empfangen, kein Frame im Wartefenster von 80 ms. Bildpuffer blieb leer."}
+{"code": "CAM-115", "run": "RUN-741", "time": "07:11:12", "level": "ERROR", "component": "Kameraoptik", "message": "Schärfemaß am Prüfmuster auf 0,38 gefallen. Belichtung konstant."}
+{"code": "CAM-128", "run": "RUN-742", "time": "07:12:12", "level": "ERROR", "component": "Kameraoptik", "message": "Sättigung im oberen Bildviertel erreicht 17 Prozent. Fokus stabil."}
+{"code": "CAM-139", "run": "RUN-743", "time": "07:13:12", "level": "ERROR", "component": "Kameratrigger", "message": "Ein Lichtschrankenimpuls hat zwei Bilder mit verschiedenen Sequenznummern erzeugt."}
+{"code": "CAL-201", "run": "RUN-744", "time": "07:14:12", "level": "ERROR", "component": "Kalibrierung", "message": "Rückprojektionsfehler der Kalibrierplatte beträgt 1,6 px am linken Rand."}
+{"code": "CAL-216", "run": "RUN-745", "time": "07:15:12", "level": "ERROR", "component": "Kalibrierung", "message": "Referenzdurchmesser um Faktor 1000 zu groß. Skalierung in Mikrometern geladen."}
+{"code": "PLC-307", "run": "RUN-746", "time": "07:16:12", "level": "ERROR", "component": "SPS-Schnittstelle", "message": "Ergebnis gesendet, Rückmeldung des Controllers nach 250 ms weiterhin offen."}
+{"code": "PLC-312", "run": "RUN-747", "time": "07:17:12", "level": "ERROR", "component": "SPS-Schnittstelle", "message": "Bestätigung für Teil 58 gehört laut Sequenzzähler zum vorherigen Takt 57."}
+{"code": "NET-403", "run": "RUN-748", "time": "07:18:12", "level": "ERROR", "component": "Zeitabgleich", "message": "PTP-Versatz zwischen Kamera und Prüfserver beträgt 18 ms. Frames vollständig."}
+{"code": "NET-421", "run": "RUN-749", "time": "07:19:12", "level": "ERROR", "component": "Bildtransport", "message": "Bildstrom weist 32 fehlende UDP-Pakete auf. Frame als unvollständig markiert."}
+{"code": "DB-501", "run": "RUN-750", "time": "07:20:12", "level": "ERROR", "component": "Ergebnisarchiv", "message": "Alle 12 Datenbankverbindungen belegt, Wartezeit von 3 s verstrichen."}
+{"code": "DB-518", "run": "RUN-751", "time": "07:21:12", "level": "ERROR", "component": "Ergebnisarchiv", "message": "Wiederholung des Exports kollidiert mit dem vorhandenen Schlüssel für Los 82."}
+{"code": "OCR-610", "run": "RUN-752", "time": "07:22:12", "level": "ERROR", "component": "Kennzeichnungsprüfung", "message": "Leser erkennt die Ziffer Null als Buchstaben O. Prüfsumme der Gravur ungültig."}
+{"code": "OCR-627", "run": "RUN-753", "time": "07:23:12", "level": "ERROR", "component": "Kennzeichnungsprüfung", "message": "Lesefenster endet vor dem letzten Zeichen. Markierung am rechten Rand abgeschnitten."}
+{"code": "ML-703", "run": "RUN-754", "time": "07:24:12", "level": "ERROR", "component": "Modellprüfung", "message": "Helligkeitsverteilung weicht von den Trainingsdaten ab. Driftwert PSI beträgt 0,31."}
+{"code": "ML-714", "run": "RUN-755", "time": "07:25:12", "level": "ERROR", "component": "Modellprüfung", "message": "Zwölf einwandfreie Referenzteile als fehlerhaft klassifiziert. Falschausschuss gestiegen."}
+{"code": "CI-811", "run": "RUN-756", "time": "07:26:12", "level": "ERROR", "component": "Testautomatisierung", "message": "Test besteht erst beim dritten Versuch. Zufallsstartwert in den Läufen verschieden."}
+{"code": "CI-836", "run": "RUN-757", "time": "07:27:12", "level": "ERROR", "component": "Testautomatisierung", "message": "Vergleichsbild im Testpaket nicht enthalten. Lauf vor der Auswertung beendet."}

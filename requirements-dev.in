@@ -1,0 +1,7 @@
+-r requirements.in
+ruff
+pytest
+pytest-asyncio
+pytest-cov
+pyyaml
+playwright==1.56.0

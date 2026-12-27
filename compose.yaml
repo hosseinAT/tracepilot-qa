@@ -1,0 +1,47 @@
+name: tracepilot-demo
+x-app: &app
+  image: tracepilot:demo
+  build: .
+  environment:
+    TRACE_AUTH: demo
+    TRACE_DB: postgresql://tracepilot@store:5432/tracepilot
+    TRACE_PROVIDER: extractive
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
+services:
+  store:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: tracepilot
+      POSTGRES_USER: tracepilot
+      POSTGRES_HOST_AUTH_METHOD: trust
+    networks: [localdb]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tracepilot"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    tmpfs: [/var/lib/postgresql/data]
+  init:
+    <<: *app
+    networks: [localdb]
+    depends_on:
+      store: {condition: service_healthy}
+    command: ["sh", "-ec", "python -m tracepilot migrate && python -m tracepilot seed"]
+  api:
+    <<: *app
+    networks: [localdb, default]
+    depends_on:
+      init: {condition: service_completed_successfully}
+    ports: ["127.0.0.1:8062:8062"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8062/readyz', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+networks:
+  localdb:
+    internal: true

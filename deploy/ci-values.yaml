@@ -1,0 +1,7 @@
+image: example.invalid/tracepilot@sha256:0000000000000000000000000000000000000000000000000000000000000000
+existingSecret: existing-credentials
+oidc:
+  issuer: https://issuer.example.invalid
+  audience: tracepilot
+  jwks: https://issuer.example.invalid/keys
+otlpEndpoint: http://otel-collector:4318

@@ -1,0 +1,110 @@
+[
+  {
+    "case": "CAM-104",
+    "de": "Warum fehlt nach dem Trigger das Kamerabild?",
+    "en": "Which timeout explains an empty frame buffer after the light barrier?",
+    "identifier": "Welche Prüfung schlägt bei CAM-104 fehl?"
+  },
+  {
+    "case": "CAM-115",
+    "de": "Was tun, wenn das Prüfmuster verschwommen wirkt?",
+    "en": "How can I verify that the optics lost focus?",
+    "identifier": "Welche Prüfung schlägt bei CAM-115 fehl?"
+  },
+  {
+    "case": "CAM-128",
+    "de": "Warum sind zu viele Pixel der Oberfläche weiß?",
+    "en": "What is the limit for blown highlights on the glossy surface?",
+    "identifier": "Welche Prüfung schlägt bei CAM-128 fehl?"
+  },
+  {
+    "case": "CAM-139",
+    "de": "Wieso liegen pro Teil zwei Kamerabilder vor?",
+    "en": "How do we investigate a duplicate image after a single trigger?",
+    "identifier": "Welche Prüfung schlägt bei CAM-139 fehl?"
+  },
+  {
+    "case": "CAL-201",
+    "de": "Wie groß ist die zulässige Rückprojektionsabweichung?",
+    "en": "Which test flags lens distortion near the image edge?",
+    "identifier": "Welche Prüfung schlägt bei CAL-201 fehl?"
+  },
+  {
+    "case": "CAL-216",
+    "de": "Weshalb ist der Durchmesser tausendmal zu groß?",
+    "en": "Which conversion caused the wrong diameter in millimeters?",
+    "identifier": "Welche Prüfung schlägt bei CAL-216 fehl?"
+  },
+  {
+    "case": "PLC-307",
+    "de": "Wie lange wartet die Station auf die SPS-Quittung?",
+    "en": "Where can I check the missing acknowledgement from the controller?",
+    "identifier": "Welche Prüfung schlägt bei PLC-307 fehl?"
+  },
+  {
+    "case": "PLC-312",
+    "de": "Warum bestätigt die SPS die falsche Teilnummer?",
+    "en": "Which reply belongs to the previous workpiece?",
+    "identifier": "Welche Prüfung schlägt bei PLC-312 fehl?"
+  },
+  {
+    "case": "NET-403",
+    "de": "Warum stimmen die Zeitstempel der Kamera und des Servers nicht überein?",
+    "en": "How far apart are the synchronized clocks?",
+    "identifier": "Welche Prüfung schlägt bei NET-403 fehl?"
+  },
+  {
+    "case": "NET-421",
+    "de": "Welcher Paketverlust beschädigt die Bildübertragung?",
+    "en": "Why is the frame incomplete during network transfer?",
+    "identifier": "Welche Prüfung schlägt bei NET-421 fehl?"
+  },
+  {
+    "case": "DB-501",
+    "de": "Warum erhält das Archiv keine Datenbankverbindung?",
+    "en": "Why does the database connection pool run out?",
+    "identifier": "Welche Prüfung schlägt bei DB-501 fehl?"
+  },
+  {
+    "case": "DB-518",
+    "de": "Wieso scheitert der zweite Export desselben Loses?",
+    "en": "How should repeated writes of the same result be handled?",
+    "identifier": "Welche Prüfung schlägt bei DB-518 fehl?"
+  },
+  {
+    "case": "OCR-610",
+    "de": "Woher kommt der Buchstabe in der Seriennummer?",
+    "en": "Which character was confused with the digit zero?",
+    "identifier": "Welche Prüfung schlägt bei OCR-610 fehl?"
+  },
+  {
+    "case": "OCR-627",
+    "de": "Warum fehlt das letzte Zeichen beim Lesen?",
+    "en": "Why is the serial number cropped at the right edge?",
+    "identifier": "Welche Prüfung schlägt bei OCR-627 fehl?"
+  },
+  {
+    "case": "ML-703",
+    "de": "Wie wurde die Datendrift bei der Helligkeit festgestellt?",
+    "en": "Which metric indicates a shift in brightness distribution?",
+    "identifier": "Welche Prüfung schlägt bei ML-703 fehl?"
+  },
+  {
+    "case": "ML-714",
+    "de": "Warum werden fehlerfreie Teile aussortiert?",
+    "en": "What is the false rejection rate for acceptable parts?",
+    "identifier": "Welche Prüfung schlägt bei ML-714 fehl?"
+  },
+  {
+    "case": "CI-811",
+    "de": "Warum ist dieser Test nur manchmal erfolgreich?",
+    "en": "How can I reproduce the flaky test?",
+    "identifier": "Welche Prüfung schlägt bei CI-811 fehl?"
+  },
+  {
+    "case": "CI-836",
+    "de": "Warum kann der Bildvergleich nicht starten?",
+    "en": "Why was the golden image missing from the test bundle?",
+    "identifier": "Welche Prüfung schlägt bei CI-836 fehl?"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "case": "CAM-104",
+    "key": "QA-420",
+    "summary": "Trace zeigt eine fallende statt der projektierten steigenden Flanke."
+  },
+  {
+    "case": "CAM-115",
+    "key": "QA-421",
+    "summary": "Fokusmarker weicht nach Objektivwechsel ab."
+  },
+  {
+    "case": "CAM-128",
+    "key": "QA-422",
+    "summary": "Beleuchtungsprofil B statt A im Prüfarchiv."
+  },
+  {
+    "case": "CAM-139",
+    "key": "QA-423",
+    "summary": "Zweites Bild folgt nach 4 ms."
+  },
+  {
+    "case": "CAL-201",
+    "key": "QA-424",
+    "summary": "Abweichung konzentriert sich auf die äußere Punktreihe."
+  },
+  {
+    "case": "CAL-216",
+    "key": "QA-425",
+    "summary": "Import bezeichnet Mikrometer als Millimeter."
+  },
+  {
+    "case": "PLC-307",
+    "key": "QA-426",
+    "summary": "Rückmeldung im Folgezyklus eingetroffen."
+  },
+  {
+    "case": "PLC-312",
+    "key": "QA-427",
+    "summary": "Verspätetes Telegramm aus Vorzyklus."
+  },
+  {
+    "case": "NET-403",
+    "key": "QA-428",
+    "summary": "Neuwahl des Zeitmasters während des Laufs."
+  },
+  {
+    "case": "NET-421",
+    "key": "QA-429",
+    "summary": "Erhöhte Drop-Zähler am Empfangsport."
+  },
+  {
+    "case": "DB-501",
+    "key": "QA-430",
+    "summary": "Ein Export hält mehrere Sitzungen offen."
+  },
+  {
+    "case": "DB-518",
+    "key": "QA-431",
+    "summary": "Nachricht zweimal zugestellt."
+  },
+  {
+    "case": "OCR-610",
+    "key": "QA-432",
+    "summary": "Ziffernfilter fehlt im Rezept."
+  },
+  {
+    "case": "OCR-627",
+    "key": "QA-433",
+    "summary": "Neue Aufnahme hat einen seitlichen Versatz."
+  },
+  {
+    "case": "ML-703",
+    "key": "QA-434",
+    "summary": "Neue Charge nutzt eine andere Lichtfarbe."
+  },
+  {
+    "case": "ML-714",
+    "key": "QA-435",
+    "summary": "Grenzwert der letzten Version nicht übernommen."
+  },
+  {
+    "case": "CI-811",
+    "key": "QA-436",
+    "summary": "Reihenfolge der Testfälle variiert."
+  },
+  {
+    "case": "CI-836",
+    "key": "QA-437",
+    "summary": "Paket wurde ohne Bildverzeichnis erstellt."
+  }
+]

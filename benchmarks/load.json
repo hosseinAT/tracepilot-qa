@@ -1,0 +1,12 @@
+{
+  "concurrent_coroutines": 12,
+  "duration_s": 13.19,
+  "mode": "extractive-in-process",
+  "correct": 454,
+  "abstained": 26,
+  "latency": {
+    "count": 480,
+    "median_ms": 305.37,
+    "p95_ms": 525.39
+  }
+}

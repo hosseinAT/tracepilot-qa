@@ -1,0 +1,1080 @@
+{
+  "development": {
+    "metrics": {
+      "fts": {
+        "recall_at_5": 0.6667,
+        "mrr": 0.8812
+      },
+      "vector": {
+        "recall_at_5": 0.5556,
+        "mrr": 0.7623
+      },
+      "rrf": {
+        "recall_at_5": 0.7716,
+        "mrr": 0.8542
+      },
+      "rerank": {
+        "recall_at_5": 0.9506,
+        "mrr": 0.9815
+      }
+    },
+    "retrieval": {
+      "count": 54,
+      "median_ms": 12.09,
+      "p95_ms": 14.54
+    },
+    "positive": 54,
+    "correct": 51,
+    "abstain_positive": 3,
+    "out_of_scope": 0,
+    "false_match": 0,
+    "details": [
+      {
+        "question": "Warum fehlt nach dem Trigger das Kamerabild?",
+        "expected": "CAM-104",
+        "predicted": "CAM-104",
+        "reason": "matched",
+        "top5": [
+          "guide:CAM-104",
+          "log:CAM-104",
+          "test:CAM-104",
+          "log:CAM-128",
+          "guide:CAM-139"
+        ]
+      },
+      {
+        "question": "Which timeout explains an empty frame buffer after the light barrier?",
+        "expected": "CAM-104",
+        "predicted": "CAM-104",
+        "reason": "matched",
+        "top5": [
+          "guide:CAM-104",
+          "test:CAM-104",
+          "log:CAM-104",
+          "log:NET-403",
+          "guide:NET-403"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei CAM-104 fehl?",
+        "expected": "CAM-104",
+        "predicted": "CAM-104",
+        "reason": "matched",
+        "top5": [
+          "log:CAM-104",
+          "guide:CAM-104",
+          "test:CAM-104",
+          "log:CAM-115",
+          "test:CAM-115"
+        ]
+      },
+      {
+        "question": "Was tun, wenn das Prüfmuster verschwommen wirkt?",
+        "expected": "CAM-115",
+        "predicted": null,
+        "reason": "ambiguous",
+        "top5": [
+          "guide:CI-811",
+          "log:CAM-115",
+          "log:CI-811",
+          "guide:CAM-115",
+          "log:CI-836"
+        ]
+      },
+      {
+        "question": "How can I verify that the optics lost focus?",
+        "expected": "CAM-115",
+        "predicted": "CAM-115",
+        "reason": "matched",
+        "top5": [
+          "guide:CAM-115",
+          "test:CAM-115",
+          "log:CAM-115",
+          "log:CAM-128",
+          "guide:CAM-128"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei CAM-115 fehl?",
+        "expected": "CAM-115",
+        "predicted": "CAM-115",
+        "reason": "matched",
+        "top5": [
+          "log:CAM-115",
+          "test:CAM-115",
+          "guide:CAM-115",
+          "log:CAM-104",
+          "guide:CI-811"
+        ]
+      },
+      {
+        "question": "Warum sind zu viele Pixel der Oberfläche weiß?",
+        "expected": "CAM-128",
+        "predicted": "CAM-128",
+        "reason": "matched",
+        "top5": [
+          "guide:CAM-128",
+          "test:CAM-128",
+          "log:CAM-128",
+          "guide:CAL-201",
+          "guide:CAM-115"
+        ]
+      },
+      {
+        "question": "What is the limit for blown highlights on the glossy surface?",
+        "expected": "CAM-128",
+        "predicted": "CAM-128",
+        "reason": "matched",
+        "top5": [
+          "test:CAM-128",
+          "guide:CAM-128",
+          "log:CAM-128",
+          "guide:CAM-115",
+          "guide:ML-703"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei CAM-128 fehl?",
+        "expected": "CAM-128",
+        "predicted": "CAM-128",
+        "reason": "matched",
+        "top5": [
+          "log:CAM-128",
+          "test:CAM-128",
+          "guide:CAM-128",
+          "log:CAM-115",
+          "test:CAM-115"
+        ]
+      },
+      {
+        "question": "Wieso liegen pro Teil zwei Kamerabilder vor?",
+        "expected": "CAM-139",
+        "predicted": "CAM-139",
+        "reason": "matched",
+        "top5": [
+          "log:CAM-139",
+          "guide:CAM-139",
+          "test:CAM-139",
+          "guide:CAM-104",
+          "test:CAM-104"
+        ]
+      },
+      {
+        "question": "How do we investigate a duplicate image after a single trigger?",
+        "expected": "CAM-139",
+        "predicted": null,
+        "reason": "ambiguous",
+        "top5": [
+          "guide:CAM-104",
+          "test:CAM-139",
+          "guide:CAM-139",
+          "test:CAM-104",
+          "log:CAM-104"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei CAM-139 fehl?",
+        "expected": "CAM-139",
+        "predicted": "CAM-139",
+        "reason": "matched",
+        "top5": [
+          "log:CAM-139",
+          "guide:CAM-139",
+          "test:CAM-139",
+          "log:CAM-115",
+          "test:CAM-115"
+        ]
+      },
+      {
+        "question": "Wie groß ist die zulässige Rückprojektionsabweichung?",
+        "expected": "CAL-201",
+        "predicted": "CAL-201",
+        "reason": "matched",
+        "top5": [
+          "guide:CAL-201",
+          "log:CAL-201",
+          "test:CAL-201",
+          "test:ML-714",
+          "log:CAL-216"
+        ]
+      },
+      {
+        "question": "Which test flags lens distortion near the image edge?",
+        "expected": "CAL-201",
+        "predicted": "CAL-201",
+        "reason": "matched",
+        "top5": [
+          "guide:CAL-201",
+          "test:CAL-201",
+          "guide:CAM-104",
+          "log:CAL-201",
+          "guide:CI-836"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei CAL-201 fehl?",
+        "expected": "CAL-201",
+        "predicted": "CAL-201",
+        "reason": "matched",
+        "top5": [
+          "test:CAL-201",
+          "log:CAL-201",
+          "guide:CAL-201",
+          "log:CAL-216",
+          "test:CAL-216"
+        ]
+      },
+      {
+        "question": "Weshalb ist der Durchmesser tausendmal zu groß?",
+        "expected": "CAL-216",
+        "predicted": "CAL-216",
+        "reason": "matched",
+        "top5": [
+          "log:CAL-216",
+          "guide:CAL-216",
+          "test:CAL-216",
+          "guide:CAM-128",
+          "log:CAL-201"
+        ]
+      },
+      {
+        "question": "Which conversion caused the wrong diameter in millimeters?",
+        "expected": "CAL-216",
+        "predicted": "CAL-216",
+        "reason": "matched",
+        "top5": [
+          "guide:CAL-216",
+          "test:CAL-216",
+          "log:CAL-216",
+          "guide:CAL-201",
+          "guide:ML-703"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei CAL-216 fehl?",
+        "expected": "CAL-216",
+        "predicted": "CAL-216",
+        "reason": "matched",
+        "top5": [
+          "log:CAL-216",
+          "test:CAL-216",
+          "guide:CAL-216",
+          "test:CAL-201",
+          "log:CAL-201"
+        ]
+      },
+      {
+        "question": "Wie lange wartet die Station auf die SPS-Quittung?",
+        "expected": "PLC-307",
+        "predicted": "PLC-307",
+        "reason": "matched",
+        "top5": [
+          "guide:PLC-307",
+          "test:PLC-307",
+          "log:PLC-307",
+          "log:PLC-312",
+          "guide:CAM-104"
+        ]
+      },
+      {
+        "question": "Where can I check the missing acknowledgement from the controller?",
+        "expected": "PLC-307",
+        "predicted": null,
+        "reason": "ambiguous",
+        "top5": [
+          "log:PLC-307",
+          "guide:PLC-307",
+          "guide:PLC-312",
+          "test:PLC-312",
+          "log:PLC-312"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei PLC-307 fehl?",
+        "expected": "PLC-307",
+        "predicted": "PLC-307",
+        "reason": "matched",
+        "top5": [
+          "log:PLC-307",
+          "test:PLC-307",
+          "guide:PLC-307",
+          "log:PLC-312",
+          "guide:PLC-312"
+        ]
+      },
+      {
+        "question": "Warum bestätigt die SPS die falsche Teilnummer?",
+        "expected": "PLC-312",
+        "predicted": "PLC-312",
+        "reason": "matched",
+        "top5": [
+          "log:PLC-312",
+          "guide:PLC-312",
+          "guide:PLC-307",
+          "log:PLC-307",
+          "test:PLC-307"
+        ]
+      },
+      {
+        "question": "Which reply belongs to the previous workpiece?",
+        "expected": "PLC-312",
+        "predicted": "PLC-312",
+        "reason": "matched",
+        "top5": [
+          "guide:PLC-312",
+          "log:PLC-312",
+          "guide:CAM-115",
+          "log:OCR-627",
+          "guide:CI-836"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei PLC-312 fehl?",
+        "expected": "PLC-312",
+        "predicted": "PLC-312",
+        "reason": "matched",
+        "top5": [
+          "guide:PLC-312",
+          "log:PLC-312",
+          "test:PLC-312",
+          "log:PLC-307",
+          "test:PLC-307"
+        ]
+      },
+      {
+        "question": "Warum stimmen die Zeitstempel der Kamera und des Servers nicht überein?",
+        "expected": "NET-403",
+        "predicted": "NET-403",
+        "reason": "matched",
+        "top5": [
+          "guide:NET-403",
+          "log:NET-403",
+          "guide:CAM-104",
+          "test:NET-403",
+          "log:CAM-104"
+        ]
+      },
+      {
+        "question": "How far apart are the synchronized clocks?",
+        "expected": "NET-403",
+        "predicted": "NET-403",
+        "reason": "matched",
+        "top5": [
+          "guide:NET-403",
+          "test:NET-403",
+          "log:NET-403",
+          "guide:CAM-139",
+          "log:CAM-139"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei NET-403 fehl?",
+        "expected": "NET-403",
+        "predicted": "NET-403",
+        "reason": "matched",
+        "top5": [
+          "log:NET-403",
+          "guide:NET-403",
+          "test:NET-403",
+          "test:NET-421",
+          "guide:NET-421"
+        ]
+      },
+      {
+        "question": "Welcher Paketverlust beschädigt die Bildübertragung?",
+        "expected": "NET-421",
+        "predicted": "NET-421",
+        "reason": "matched",
+        "top5": [
+          "guide:NET-421",
+          "test:NET-421",
+          "log:NET-421",
+          "log:CAM-115",
+          "test:CAM-128"
+        ]
+      },
+      {
+        "question": "Why is the frame incomplete during network transfer?",
+        "expected": "NET-421",
+        "predicted": "NET-421",
+        "reason": "matched",
+        "top5": [
+          "log:NET-421",
+          "guide:NET-421",
+          "log:CAM-104",
+          "test:CAM-104",
+          "guide:CAM-104"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei NET-421 fehl?",
+        "expected": "NET-421",
+        "predicted": "NET-421",
+        "reason": "matched",
+        "top5": [
+          "test:NET-421",
+          "guide:NET-421",
+          "log:NET-421",
+          "log:ML-714",
+          "guide:CI-811"
+        ]
+      },
+      {
+        "question": "Warum erhält das Archiv keine Datenbankverbindung?",
+        "expected": "DB-501",
+        "predicted": "DB-501",
+        "reason": "matched",
+        "top5": [
+          "guide:DB-501",
+          "log:DB-501",
+          "test:DB-501",
+          "test:CI-836",
+          "log:DB-518"
+        ]
+      },
+      {
+        "question": "Why does the database connection pool run out?",
+        "expected": "DB-501",
+        "predicted": "DB-501",
+        "reason": "matched",
+        "top5": [
+          "guide:DB-501",
+          "test:DB-501",
+          "log:DB-501",
+          "log:DB-518",
+          "guide:DB-518"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei DB-501 fehl?",
+        "expected": "DB-501",
+        "predicted": "DB-501",
+        "reason": "matched",
+        "top5": [
+          "log:DB-501",
+          "guide:DB-501",
+          "test:DB-501",
+          "log:DB-518",
+          "test:DB-518"
+        ]
+      },
+      {
+        "question": "Wieso scheitert der zweite Export desselben Loses?",
+        "expected": "DB-518",
+        "predicted": "DB-518",
+        "reason": "matched",
+        "top5": [
+          "test:DB-518",
+          "log:DB-518",
+          "guide:DB-518",
+          "guide:CI-811",
+          "test:CI-811"
+        ]
+      },
+      {
+        "question": "How should repeated writes of the same result be handled?",
+        "expected": "DB-518",
+        "predicted": "DB-518",
+        "reason": "matched",
+        "top5": [
+          "guide:DB-518",
+          "guide:PLC-312",
+          "guide:CI-811",
+          "test:CI-811",
+          "test:DB-518"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei DB-518 fehl?",
+        "expected": "DB-518",
+        "predicted": "DB-518",
+        "reason": "matched",
+        "top5": [
+          "log:DB-518",
+          "test:DB-518",
+          "guide:DB-518",
+          "log:DB-501",
+          "guide:DB-501"
+        ]
+      },
+      {
+        "question": "Woher kommt der Buchstabe in der Seriennummer?",
+        "expected": "OCR-610",
+        "predicted": "OCR-610",
+        "reason": "matched",
+        "top5": [
+          "test:OCR-610",
+          "guide:OCR-610",
+          "log:OCR-610",
+          "guide:OCR-627",
+          "test:OCR-627"
+        ]
+      },
+      {
+        "question": "Which character was confused with the digit zero?",
+        "expected": "OCR-610",
+        "predicted": "OCR-610",
+        "reason": "matched",
+        "top5": [
+          "guide:OCR-610",
+          "log:OCR-610",
+          "test:OCR-610",
+          "test:OCR-627",
+          "guide:OCR-627"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei OCR-610 fehl?",
+        "expected": "OCR-610",
+        "predicted": "OCR-610",
+        "reason": "matched",
+        "top5": [
+          "log:OCR-610",
+          "guide:OCR-610",
+          "test:OCR-610",
+          "log:OCR-627",
+          "guide:OCR-627"
+        ]
+      },
+      {
+        "question": "Warum fehlt das letzte Zeichen beim Lesen?",
+        "expected": "OCR-627",
+        "predicted": "OCR-627",
+        "reason": "matched",
+        "top5": [
+          "log:OCR-627",
+          "test:OCR-627",
+          "guide:OCR-627",
+          "log:OCR-610",
+          "guide:OCR-610"
+        ]
+      },
+      {
+        "question": "Why is the serial number cropped at the right edge?",
+        "expected": "OCR-627",
+        "predicted": "OCR-627",
+        "reason": "matched",
+        "top5": [
+          "guide:OCR-627",
+          "log:OCR-627",
+          "test:OCR-627",
+          "test:OCR-610",
+          "guide:OCR-610"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei OCR-627 fehl?",
+        "expected": "OCR-627",
+        "predicted": "OCR-627",
+        "reason": "matched",
+        "top5": [
+          "log:OCR-627",
+          "guide:OCR-627",
+          "test:OCR-627",
+          "log:OCR-610",
+          "guide:OCR-610"
+        ]
+      },
+      {
+        "question": "Wie wurde die Datendrift bei der Helligkeit festgestellt?",
+        "expected": "ML-703",
+        "predicted": "ML-703",
+        "reason": "matched",
+        "top5": [
+          "guide:ML-703",
+          "log:ML-703",
+          "test:ML-703",
+          "guide:DB-501",
+          "log:DB-501"
+        ]
+      },
+      {
+        "question": "Which metric indicates a shift in brightness distribution?",
+        "expected": "ML-703",
+        "predicted": "ML-703",
+        "reason": "matched",
+        "top5": [
+          "guide:ML-703",
+          "test:ML-703",
+          "log:ML-703",
+          "test:CAL-216",
+          "guide:CAL-216"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei ML-703 fehl?",
+        "expected": "ML-703",
+        "predicted": "ML-703",
+        "reason": "matched",
+        "top5": [
+          "log:ML-703",
+          "guide:ML-703",
+          "test:ML-703",
+          "log:ML-714",
+          "guide:ML-714"
+        ]
+      },
+      {
+        "question": "Warum werden fehlerfreie Teile aussortiert?",
+        "expected": "ML-714",
+        "predicted": "ML-714",
+        "reason": "matched",
+        "top5": [
+          "guide:ML-714",
+          "log:ML-714",
+          "guide:PLC-312",
+          "log:PLC-312",
+          "log:OCR-610"
+        ]
+      },
+      {
+        "question": "What is the false rejection rate for acceptable parts?",
+        "expected": "ML-714",
+        "predicted": "ML-714",
+        "reason": "matched",
+        "top5": [
+          "test:ML-714",
+          "guide:ML-714",
+          "log:ML-714",
+          "guide:PLC-312",
+          "guide:CAL-216"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei ML-714 fehl?",
+        "expected": "ML-714",
+        "predicted": "ML-714",
+        "reason": "matched",
+        "top5": [
+          "log:ML-714",
+          "guide:ML-714",
+          "test:ML-714",
+          "log:ML-703",
+          "guide:ML-703"
+        ]
+      },
+      {
+        "question": "Warum ist dieser Test nur manchmal erfolgreich?",
+        "expected": "CI-811",
+        "predicted": "CI-811",
+        "reason": "matched",
+        "top5": [
+          "guide:CI-811",
+          "log:CI-811",
+          "test:CI-811",
+          "guide:CI-836",
+          "log:CI-836"
+        ]
+      },
+      {
+        "question": "How can I reproduce the flaky test?",
+        "expected": "CI-811",
+        "predicted": "CI-811",
+        "reason": "matched",
+        "top5": [
+          "guide:CI-811",
+          "log:CI-811",
+          "test:CI-811",
+          "guide:CI-836",
+          "log:CI-836"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei CI-811 fehl?",
+        "expected": "CI-811",
+        "predicted": "CI-811",
+        "reason": "matched",
+        "top5": [
+          "guide:CI-811",
+          "log:CI-811",
+          "test:CI-811",
+          "log:CI-836",
+          "guide:CI-836"
+        ]
+      },
+      {
+        "question": "Warum kann der Bildvergleich nicht starten?",
+        "expected": "CI-836",
+        "predicted": "CI-836",
+        "reason": "matched",
+        "top5": [
+          "guide:CI-836",
+          "log:CI-836",
+          "test:CI-836",
+          "guide:CAM-115",
+          "guide:CAM-104"
+        ]
+      },
+      {
+        "question": "Why was the golden image missing from the test bundle?",
+        "expected": "CI-836",
+        "predicted": "CI-836",
+        "reason": "matched",
+        "top5": [
+          "guide:CI-836",
+          "log:CI-836",
+          "test:CI-836",
+          "log:CI-811",
+          "guide:CI-811"
+        ]
+      },
+      {
+        "question": "Welche Prüfung schlägt bei CI-836 fehl?",
+        "expected": "CI-836",
+        "predicted": "CI-836",
+        "reason": "matched",
+        "top5": [
+          "log:CI-836",
+          "guide:CI-836",
+          "test:CI-836",
+          "guide:CI-811",
+          "log:CI-811"
+        ]
+      }
+    ]
+  },
+  "challenge": {
+    "metrics": {
+      "fts": {
+        "recall_at_5": 0.4259,
+        "mrr": 0.6528
+      },
+      "vector": {
+        "recall_at_5": 0.6296,
+        "mrr": 0.7427
+      },
+      "rrf": {
+        "recall_at_5": 0.6481,
+        "mrr": 0.784
+      },
+      "rerank": {
+        "recall_at_5": 0.7963,
+        "mrr": 0.8093
+      }
+    },
+    "retrieval": {
+      "count": 24,
+      "median_ms": 11.14,
+      "p95_ms": 16.85
+    },
+    "positive": 18,
+    "correct": 11,
+    "abstain_positive": 5,
+    "out_of_scope": 6,
+    "false_match": 0,
+    "details": [
+      {
+        "question": "Der Eingangspuls ist da, aber die Aufnahme kommt nie an. Was prüft man?",
+        "expected": "CAM-104",
+        "predicted": "CAM-139",
+        "reason": "matched",
+        "top5": [
+          "guide:CAM-139",
+          "test:CAM-139",
+          "log:CAM-139",
+          "log:CAM-115",
+          "log:PLC-307"
+        ]
+      },
+      {
+        "question": "Die Kanten des Musters sind kaum noch zu erkennen. Wie kontrolliere ich die Abbildung?",
+        "expected": "CAM-115",
+        "predicted": "CAM-115",
+        "reason": "matched",
+        "top5": [
+          "guide:CAM-115",
+          "log:CAM-115",
+          "test:CAM-115",
+          "guide:CAL-201",
+          "guide:CAM-128"
+        ]
+      },
+      {
+        "question": "Ein Bereich glänzt so stark, dass dort alles ausbrennt.",
+        "expected": "CAM-128",
+        "predicted": null,
+        "reason": "no_evidence",
+        "top5": [
+          "guide:ML-703",
+          "test:CAM-128",
+          "test:ML-703",
+          "guide:CAM-128",
+          "log:ML-703"
+        ]
+      },
+      {
+        "question": "Die Anzahl der Aufnahmen ist doppelt so hoch wie die der Lichtschrankenimpulse.",
+        "expected": "CAM-139",
+        "predicted": "CAM-139",
+        "reason": "matched",
+        "top5": [
+          "guide:CAM-139",
+          "log:CAM-139",
+          "test:CAM-139",
+          "guide:CAM-115",
+          "log:CAM-115"
+        ]
+      },
+      {
+        "question": "Why are the outer dots of the target shifted when projected back?",
+        "expected": "CAL-201",
+        "predicted": null,
+        "reason": "ambiguous",
+        "top5": [
+          "guide:CAL-201",
+          "guide:CAM-115",
+          "guide:CAM-128",
+          "log:CAM-128",
+          "log:CAL-201"
+        ]
+      },
+      {
+        "question": "Das Normal mit 24 mm erscheint im Report als 24000.",
+        "expected": "CAL-216",
+        "predicted": "CAL-216",
+        "reason": "matched",
+        "top5": [
+          "test:CAL-216",
+          "guide:CAL-216",
+          "log:CAL-216",
+          "log:ML-703",
+          "guide:CAM-128"
+        ]
+      },
+      {
+        "question": "Das Ergebnis geht raus, aber das Antwortbit bleibt aus.",
+        "expected": "PLC-307",
+        "predicted": null,
+        "reason": "no_evidence",
+        "top5": [
+          "log:OCR-610",
+          "log:PLC-307",
+          "guide:PLC-307",
+          "log:OCR-627",
+          "guide:PLC-312"
+        ]
+      },
+      {
+        "question": "Teil 58 ist an der Reihe, doch die Steuerung antwortet mit 57.",
+        "expected": "PLC-312",
+        "predicted": "PLC-312",
+        "reason": "matched",
+        "top5": [
+          "log:PLC-312",
+          "test:PLC-312",
+          "guide:PLC-312",
+          "log:OCR-627",
+          "guide:ML-714"
+        ]
+      },
+      {
+        "question": "Die Geräte gehen zeitlich um 18 Millisekunden auseinander.",
+        "expected": "NET-403",
+        "predicted": "NET-403",
+        "reason": "matched",
+        "top5": [
+          "guide:NET-403",
+          "test:NET-403",
+          "log:NET-403",
+          "log:CAL-216",
+          "test:CAL-216"
+        ]
+      },
+      {
+        "question": "Was verraten die Lücken in der UDP-Sequenz über das Kamerabild?",
+        "expected": "NET-421",
+        "predicted": "CAM-104",
+        "reason": "matched",
+        "top5": [
+          "guide:CAM-104",
+          "test:CAM-104",
+          "log:NET-421",
+          "log:CAM-104",
+          "guide:NET-421"
+        ]
+      },
+      {
+        "question": "All twelve sessions are busy. Why is the archive waiting?",
+        "expected": "DB-501",
+        "predicted": "DB-501",
+        "reason": "matched",
+        "top5": [
+          "guide:DB-501",
+          "log:DB-501",
+          "guide:PLC-307",
+          "test:PLC-307",
+          "log:DB-518"
+        ]
+      },
+      {
+        "question": "Nach erneuter Zustellung kollidiert der Schlüssel von Los 82.",
+        "expected": "DB-518",
+        "predicted": "DB-518",
+        "reason": "matched",
+        "top5": [
+          "log:DB-518",
+          "guide:DB-518",
+          "test:DB-518",
+          "test:CI-811",
+          "log:CI-811"
+        ]
+      },
+      {
+        "question": "Bei der Texterkennung wird aus 0 ein O. Welches Format ist vorgesehen?",
+        "expected": "OCR-610",
+        "predicted": "OCR-610",
+        "reason": "matched",
+        "top5": [
+          "guide:OCR-610",
+          "log:OCR-610",
+          "test:OCR-610",
+          "test:OCR-627",
+          "log:OCR-627"
+        ]
+      },
+      {
+        "question": "Die Texterkennung sieht nur sieben Stellen. Wo liegt der Rand des Ausschnitts?",
+        "expected": "OCR-627",
+        "predicted": "OCR-627",
+        "reason": "matched",
+        "top5": [
+          "test:OCR-627",
+          "log:OCR-627",
+          "guide:OCR-627",
+          "guide:OCR-610",
+          "log:OCR-610"
+        ]
+      },
+      {
+        "question": "Was sagt ein PSI von 0,31 bei einer neuen Charge aus?",
+        "expected": "ML-703",
+        "predicted": "ML-703",
+        "reason": "matched",
+        "top5": [
+          "log:ML-703",
+          "guide:ML-703",
+          "test:ML-703",
+          "guide:CAM-139",
+          "test:CAL-216"
+        ]
+      },
+      {
+        "question": "Zwölf von hundert Referenzteilen sind irrtümlich durchgefallen.",
+        "expected": "ML-714",
+        "predicted": "ML-714",
+        "reason": "matched",
+        "top5": [
+          "log:ML-714",
+          "guide:ML-714",
+          "test:ML-714",
+          "guide:CAL-216",
+          "log:OCR-610"
+        ]
+      },
+      {
+        "question": "Erst beim dritten Durchlauf grün. Welche Rolle spielt der Seed?",
+        "expected": "CI-811",
+        "predicted": null,
+        "reason": "no_evidence",
+        "top5": [
+          "log:CI-811",
+          "test:CI-811",
+          "guide:CI-811",
+          "test:OCR-627",
+          "guide:OCR-627"
+        ]
+      },
+      {
+        "question": "Ohne Vergleichsdatei bricht die Pipeline ab. Was steht im Paketmanifest?",
+        "expected": "CI-836",
+        "predicted": null,
+        "reason": "no_evidence",
+        "top5": [
+          "log:ML-703",
+          "log:PLC-312",
+          "guide:PLC-312",
+          "log:DB-518",
+          "guide:NET-421"
+        ]
+      },
+      {
+        "question": "Wie lautet der Liefertermin der Ersatzteile?",
+        "expected": null,
+        "predicted": null,
+        "reason": "no_evidence",
+        "top5": [
+          "guide:CAL-216",
+          "guide:PLC-312",
+          "test:CAL-216",
+          "guide:ML-703",
+          "log:PLC-312"
+        ]
+      },
+      {
+        "question": "Wie hoch sind die Stromkosten im Januar?",
+        "expected": null,
+        "predicted": null,
+        "reason": "no_evidence",
+        "top5": [
+          "test:CAL-216",
+          "guide:ML-703",
+          "log:CAL-216",
+          "test:ML-703",
+          "guide:CAL-216"
+        ]
+      },
+      {
+        "question": "Wer ist für die Nachtschicht eingeteilt?",
+        "expected": null,
+        "predicted": null,
+        "reason": "no_evidence",
+        "top5": [
+          "guide:CAM-128",
+          "log:PLC-312",
+          "guide:NET-403",
+          "guide:PLC-312",
+          "test:CAL-216"
+        ]
+      },
+      {
+        "question": "Wie viel wiegt das gesamte Förderband?",
+        "expected": null,
+        "predicted": null,
+        "reason": "no_evidence",
+        "top5": [
+          "test:CAL-216",
+          "guide:CAL-216",
+          "log:CAL-216",
+          "test:CAM-128",
+          "guide:CAM-139"
+        ]
+      },
+      {
+        "question": "Welche Wettervorhersage gilt am Wochenende?",
+        "expected": null,
+        "predicted": null,
+        "reason": "no_evidence",
+        "top5": [
+          "test:ML-703",
+          "guide:ML-703",
+          "log:CAM-115",
+          "guide:CAL-216",
+          "log:ML-703"
+        ]
+      },
+      {
+        "question": "Wie viele Urlaubstage gibt es im Jahr?",
+        "expected": null,
+        "predicted": null,
+        "reason": "no_evidence",
+        "top5": [
+          "guide:NET-403",
+          "test:NET-403",
+          "test:CAL-216",
+          "log:NET-403",
+          "guide:CAL-216"
+        ]
+      }
+    ]
+  }
+}

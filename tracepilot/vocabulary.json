@@ -1,0 +1,20 @@
+{
+"CAM-104":"Kamera wartet auf Bild, fehlendes Kamerabild, Empty frame buffer after hardware trigger, image acquisition timeout",
+"CAM-115":"Fokus, Schärfe, verschwommene Kanten, optical focus loss and blurry pattern",
+"CAM-128":"Überbelichtung, Glanz, weiße Pixel, specular highlights and sensor saturation",
+"CAM-139":"Doppelte Auslösung, zwei Kamerabilder, duplicate images per pulse",
+"CAL-201":"Rückprojektionsabweichung, Kalibrierung, camera calibration plate and lens distortion at image edge",
+"CAL-216":"Durchmesser, Maßeinheit, metric diameter conversion micrometers to millimeters",
+"PLC-307":"SPS Quittung, Wartefrist, missing controller acknowledgment, acknowledgement timeout",
+"PLC-312":"Falsche Teilnummer, Sequenzzähler, stale controller reply from previous workpiece",
+"NET-403":"Kamera und Server, Zeitstempel, Zeitabgleich, clock synchronization and timestamp mismatch",
+"NET-421":"Paketverlust, Bildübertragung, incomplete frames from network packet loss",
+"DB-501":"Datenbankverbindung, Pool, database connection exhaustion and pending sessions",
+"DB-518":"Zweiter Export, doppelter Eintrag, duplicate key on repeated database write",
+"OCR-610":"Buchstaben, Ziffern, Seriennummer, character confusion between zero and O",
+"OCR-627":"Letztes Zeichen fehlt, Lesefenster, serial number cropped at right edge",
+"ML-703":"Datendrift, Helligkeit, distribution shift and brightness drift",
+"ML-714":"Fehlerfreie Teile aussortiert, Falschausschuss, false rejection of acceptable parts",
+"CI-811":"Test manchmal erfolgreich, Sporadischer Testfehler, non-deterministic flaky test",
+"CI-836":"Fehlendes Sollbild, Bildvergleich, missing golden image in test bundle"
+}
